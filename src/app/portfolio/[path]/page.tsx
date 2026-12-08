@@ -101,6 +101,11 @@ export default async function ProjectPage({ params }: Props) {
     </figure>
   );
 
+  // A last sentence for the summary that is itself a link, such as to the study behind a report
+  const summaryLink = page.summaryLink && (
+    <> <a href={page.summaryLink.href} className={LINK}>{page.summaryLink.text}</a>.</>
+  );
+
   return (
     <>
       <Band className={`${PAGE_TOP} ${SECTION_GAP}`}>
@@ -118,6 +123,10 @@ export default async function ProjectPage({ params }: Props) {
 
         <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
           {project.title}
+          {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
+          {page.subtitle && (
+            <span className="mt-2 block text-2xl font-semibold leading-[1.25] tracking-normal text-quiet-muted">{page.subtitle}</span>
+          )}
         </h1>
         {/* The kind of work in ink, then when, muted, as in the lists */}
         <p className="mt-3 font-sans text-base leading-[1.3]">
@@ -132,7 +141,7 @@ export default async function ProjectPage({ params }: Props) {
         {page.video || (page.youtube && !page.youtube.group) ? (
           <div className="mt-6 grid items-start gap-6 md:grid-cols-2 md:gap-x-8">
             <div>
-              <p className="max-w-[44ch] text-xl leading-[1.45] text-quiet-ink text-pretty">{withItalics(page.summary)}</p>
+              <p className="max-w-[44ch] text-xl leading-[1.45] text-quiet-ink text-pretty">{withItalics(page.summary)}{summaryLink}</p>
               {/* Under the summary, filling the space beside the taller video: the writing to
                   download, then a way down to every document, for a page with a list of them */}
               {(page.sample || page.documents) && (
@@ -152,7 +161,7 @@ export default async function ProjectPage({ params }: Props) {
         ) : (
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[44ch] md:max-w-[52ch] text-xl md:text-2xl md:short:text-xl leading-[1.4] text-quiet-ink text-pretty">
-              {withItalics(page.summary)}
+              {withItalics(page.summary)}{summaryLink}
             </p>
             {page.sample && (
               <div className="flex shrink-0">

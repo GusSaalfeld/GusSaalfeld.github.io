@@ -16,7 +16,10 @@ export type Project = {
 export type ProjectPage = {
   kind: "writing" | "other",  // a writing sample shows its purpose and audience; other work leaves them out
   date: string,               // as shown under the title: "2026", "Spring 2022"
+  subtitle?: string,          // a long title's second part, shown under it, smaller and muted. Sentence case
   summary: string,            // one sentence on what it is: the form, the length, the subject
+  summaryLink?: { text: string, href: string }, // a last sentence for the summary, all of it a link: "View the
+                                            // study itself here". No full stop: one is added after the link
   purpose?: string,           // what the piece is for, one short sentence
   audience?: string,          // who it's written for, one short sentence
   format?: string,            // its form and length: "7 pages, PDF"
