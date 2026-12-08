@@ -32,6 +32,9 @@ export type ProjectPage = {
   diagrams?: "home-server",   // diagrams of how the work is built, drawn by their own component
   previews?: { src: string, alt: string, page?: number }[], // pictures of the piece itself: pages, screens. Two,
                                             // side by side. With a page, it opens the sample at that page
+  figure?: { src: string, width: number, height: number, alt: string, caption: string, href?: string },
+                                            // a chart or diagram from the work, shown whole under the previews,
+                                            // large enough to read. It opens href, or itself
   documentsHeading?: string,  // the heading over the documents, when "What I delivered" doesn't fit. Empty
                               // leaves it out, making each group's name a main heading
   groupIntros?: Record<string, string>, // a few sentences opening a group of documents, by its name  // the heading over the documents, when "What I delivered" doesn't fit
@@ -46,6 +49,8 @@ export type ProjectPage = {
                                             // a picture that shows a result, under them. It opens href, the
                                             // whole picture it's cut from, or itself
   challenges?: { problem: string, solution: string }[], // three, each a sentence or two
+  challengesLast?: boolean,   // show the challenges after the documents, for a page whose documents are its
+                              // findings: the research report's themes come first
   sample?: { label: string, href: string }, // the piece itself, to download: a PDF in public/samples/. Say what
                                             // downloads and its format: "Download the manual (PDF)"
 };

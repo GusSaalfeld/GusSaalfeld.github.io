@@ -1,7 +1,7 @@
 import type { Project } from "@/app/types";
 
 // The projects, in the order the portfolio lists them. To take one off the site, add hidden: true.
-// The order: work with real readers first, since hiring
+// The order: the Anthropic research report leads, as the user's chosen first piece; then work with real readers, since hiring
 // managers weigh real use above practice pieces, and the first rows get the most attention.
 // Thumbnails show the work itself: a writing sample's is the top of its first page. A project
 // without a real picture has none, rather than a stock photo that doesn't match it.
@@ -12,6 +12,67 @@ import type { Project } from "@/app/types";
 // Apostrophes are curly (’), not straight ('), as everywhere on the site.
 // In a description, *asterisks* set the words between them in italics, for titles of books and the like
 export const ProjectList: Project[] = [
+    {
+        path: "anthropic-research-writing",
+        ready: true,
+        title: "Is Anthropic communicating its research clearly?",
+        hoverDescription: "A recommendation report that uses key feature analysis to show how Anthropic’s research articles make science plain and accessible.",
+        thumbnail: "/samples/previews/anthropic-research-articles-key-feature-analysis-thumb.png", // the top of its first page
+        genre: "Recommendation report",
+        // DRAFT: from the report itself. Check each line. The study's code and data are public on GitHub
+        page: {
+            kind: "writing",
+            date: "2026",
+            purpose: "Find what makes Anthropic’s research articles plain and accessible, and recommend how its research teams can use that.",
+            audience: "Anthropic’s research teams, and the writers and editors who work with them.",
+            format: "25 pages, PDF",
+            previews: [
+                { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-1.png", page: 1, alt: "Page 1 of the report: its title and introduction" },
+                { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-2.png", page: 2, alt: "Page 2 of the report: the six themes it found, as a numbered list" },
+            ],
+            // The study's first chart, from its GitHub repo (analysis/1-core/figures/fig1_chapter_features.png)
+            figure: {
+                src: "/samples/anthropic-research/chapter-features-chart.png",
+                width: 2160,
+                height: 2460,
+                alt: "A chart of 22 language features, each with three effect sizes: Anthropic’s articles against science press releases, student science reports, and the research papers they present. Anthropic’s articles use fewer nouns, passives, and long words, and more prediction modals",
+                caption: "How Anthropic’s articles compare on the 22 features Batchelor and Smith found key. Points left of zero are features Anthropic’s articles use less; right of zero, more. The shaded band is too small a difference to count.",
+                href: "/samples/anthropic-research-articles-key-feature-analysis.pdf#page=13",
+            },
+            summary: "A 25-page report that compares 110 of Anthropic’s research articles with science press releases and student papers, and finds six themes that keep its science writing plain. It replicates Batchelor and Smith’s (2026) key feature analysis of science writing, then extends it to Anthropic’s articles.",
+            // What the study found, then how to check it, each its own section; the challenges after them
+            documentsHeading: "",
+            challengesLast: true,
+            groupIntros: {
+                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that do the same job.",
+                "Reproduce the study": "The study’s scripts and results are public, with a summary of the method. Anyone can download the project and run it again.",
+            },
+            documents: [
+                { group: "The six themes", name: "First-hand reporting", description: "The articles report their own research in their own voice: far more first person than press releases, and few quotations (2.6% of words, against 22%)." },
+                { group: "The six themes", name: "Conversational involvement", description: "The strongest theme. The articles talk to the reader, with more contractions, adverbs, pronouns, and imperatives such as “see” and “imagine”." },
+                { group: "The six themes", name: "Less nominal, more clausal", description: "Ideas are spread across whole sentences instead of packed into noun phrases: fewer nouns, prepositions, and attributive adjectives." },
+                { group: "The six themes", name: "Shorter words, varied vocabulary", description: "Much shorter words than in press releases, with a vocabulary at least as varied." },
+                { group: "The six themes", name: "No “scientific style”", description: "Fewer passives, and fewer uses of *the*, than in either press releases or student reports." },
+                { group: "The six themes", name: "Stance about forecasts and plans", description: "More *will* and *would* than in press releases, about what will or would happen. About half describe how an AI system behaves." },
+                { group: "Reproduce the study", name: "anthropic-key-feature-analysis", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis", description: "The scripts that download, clean, and analyse each corpus, and the results they produce. On GitHub." },
+            ],
+            challenges: [
+                {
+                    problem: "Key feature analysis produces dozens of statistics that most readers can’t interpret.",
+                    solution: "Defined each term up front, grouped the key features into six themes, and gave each theme a plain name and a one-line description.",
+                },
+                {
+                    problem: "The original study’s corpora weren’t available, so its results couldn’t be reused directly.",
+                    solution: "Rebuilt both corpora from the authors’ description, checked the new results against the published ones, and reported where they differ.",
+                },
+                {
+                    problem: "A recommendation built on statistics is only as credible as the analysis behind it.",
+                    solution: "Checked every feature with two taggers and robustness tests, and published the scripts so anyone can reproduce the results.",
+                },
+            ],
+            sample: { label: "Download the report (PDF)", href: "/samples/anthropic-research-articles-key-feature-analysis.pdf" },
+        },
+    },
     {
         path: "capstone-project",
         ready: true,
@@ -275,6 +336,42 @@ export const ProjectList: Project[] = [
                 },
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/growing-oyster-mushrooms-at-home.pdf" },
+        },
+    },
+    {
+        path: "balatro-ante-mechanic",
+        ready: true,
+        title: "A beginner’s guide to Balatro’s ante mechanic",
+        hoverDescription: "A game mechanics explainer that teaches new *Balatro* players how antes work, so their runs last longer.",
+        thumbnail: "/samples/previews/balatro-ante-mechanic-thumb.png", // the top of its first page
+        genre: "Game mechanics explainer",
+        // DRAFT: from the guide itself. Check each line, and the date
+        page: {
+            kind: "writing",
+            date: "2026",
+            purpose: "Explain *Balatro*’s ante mechanic, so new players plan for the later antes instead of losing to them.",
+            audience: "New *Balatro* players still learning how a run works.",
+            format: "3 pages, PDF",
+            previews: [
+                { src: "/samples/previews/balatro-ante-mechanic-1.png", page: 1, alt: "Page 1 of the guide" },
+                { src: "/samples/previews/balatro-ante-mechanic-2.png", page: 2, alt: "The guide’s table of the score to beat in each blind of each ante" },
+            ],
+            summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
+            challenges: [
+                {
+                    problem: "Ante, blind, and stake are terms that new players don’t know yet.",
+                    solution: "Defined the ante in the first paragraph, and linked blinds, poker hands, and stakes to wiki pages for readers who want more.",
+                },
+                {
+                    problem: "“The score goes up exponentially” is easy to say and hard to feel.",
+                    solution: "Set the 600 points that beat the first boss against the 100,000 the last one needs, and added a table of the score for every blind.",
+                },
+                {
+                    problem: "Too many tips would spoil a game built on discovering your own strategies.",
+                    solution: "Gave one habit, checking whether a build can keep up with the later antes, and left the rest for players to find.",
+                },
+            ],
+            sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
         },
     },
     {
