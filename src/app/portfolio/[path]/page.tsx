@@ -82,6 +82,25 @@ export default async function ProjectPage({ params }: Props) {
     </section>
   );
 
+  // A chart from the work, whole rather than cropped like the previews, so it can be read at a
+  // glance. Narrower than the page, so a tall chart stays within about a screen. Under the previews,
+  // or under the documents of the group it belongs to
+  const figure = page.figure && (
+    <figure className="mt-12 max-w-[42rem]">
+      <a href={page.figure.href ?? page.figure.src} className="block border border-quiet-rule bg-white hover:border-quiet-link">
+        <Image
+          src={page.figure.src}
+          alt={page.figure.alt}
+          width={page.figure.width}
+          height={page.figure.height}
+          sizes="(min-width: 768px) 672px, 100vw"
+          className="block h-auto w-full"
+        />
+      </a>
+      <figcaption className="mt-2 max-w-[62ch] text-sm leading-[1.45] text-quiet-muted text-pretty">{withItalics(page.figure.caption)}</figcaption>
+    </figure>
+  );
+
   return (
     <>
       <Band className={`${PAGE_TOP} ${SECTION_GAP}`}>
@@ -231,29 +250,14 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         )}
 
-        {/* A chart from the work, whole rather than cropped like the previews, so it can be read at a
-            glance. Narrower than the page, so a tall chart stays within about a screen */}
-        {page.figure && (
-          <figure className="mt-12 max-w-[42rem]">
-            <a href={page.figure.href ?? page.figure.src} className="block border border-quiet-rule bg-white hover:border-quiet-link">
-              <Image
-                src={page.figure.src}
-                alt={page.figure.alt}
-                width={page.figure.width}
-                height={page.figure.height}
-                sizes="(min-width: 768px) 672px, 100vw"
-                className="block h-auto w-full"
-              />
-            </a>
-            <figcaption className="mt-2 max-w-[62ch] text-sm leading-[1.45] text-quiet-muted text-pretty">{withItalics(page.figure.caption)}</figcaption>
-          </figure>
-        )}
+        {/* A chart with no group of its own goes under the previews */}
+        {page.figure && !page.figure.group && figure}
       </Band>
 
       {/* The results, then the decisions behind them, side by side on wide screens; a page with no
           results shows the decisions alone.
           Before the documents: the results are what a skimmer most needs, so they come first */}
-      {challenges && !page.challengesLast && (page.outcomes ? (
+      {challenges && (page.outcomes ? (
         <ResultsAndChallenges
           outcomes={
             <section>
@@ -328,7 +332,7 @@ export default async function ProjectPage({ params }: Props) {
                         </figure>
                       </div>
                     ) : (
-                      <>{introText}{list}</>
+                      <>{introText}{list}{page.figure?.group === group.name && figure}</>
                     )}
                   </div>
                 );
@@ -337,9 +341,6 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         </Band>
       )}
-
-      {/* A page whose documents are its findings shows the decisions behind it after them */}
-      {challenges && page.challengesLast && <Band className={SECTION_GAP}>{challenges}</Band>}
 
       {/* The neighbours, with their titles to give a reason to go on. Ruled, as rows you can click */}
       {(previous || next) && (

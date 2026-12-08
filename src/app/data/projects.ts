@@ -38,11 +38,11 @@ export const ProjectList: Project[] = [
                 alt: "A chart of 22 language features, each with three effect sizes: Anthropic’s articles against science press releases, student science reports, and the research papers they present. Anthropic’s articles use fewer nouns, passives, and long words, and more prediction modals",
                 caption: "How Anthropic’s articles compare on the 22 features Batchelor and Smith found key. Points left of zero are features Anthropic’s articles use less; right of zero, more. The shaded band is too small a difference to count.",
                 href: "/samples/anthropic-research-articles-key-feature-analysis.pdf#page=13",
+                group: "The six themes",
             },
             summary: "A 25-page report that compares 110 of Anthropic’s research articles with science press releases and student papers, and finds six themes that keep its science writing plain. It replicates Batchelor and Smith’s (2026) key feature analysis of science writing, then extends it to Anthropic’s articles.",
-            // What the study found, then how to check it, each its own section; the challenges after them
+            // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
-            challengesLast: true,
             groupIntros: {
                 "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that do the same job.",
                 "Reproduce the study": "The study’s scripts and results are public, with a summary of the method. Anyone can download the project and run it again.",
@@ -55,20 +55,6 @@ export const ProjectList: Project[] = [
                 { group: "The six themes", name: "No “scientific style”", description: "Fewer passives, and fewer uses of *the*, than in either press releases or student reports." },
                 { group: "The six themes", name: "Stance about forecasts and plans", description: "More *will* and *would* than in press releases, about what will or would happen. About half describe how an AI system behaves." },
                 { group: "Reproduce the study", name: "anthropic-key-feature-analysis", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis", description: "The scripts that download, clean, and analyse each corpus, and the results they produce. On GitHub." },
-            ],
-            challenges: [
-                {
-                    problem: "Key feature analysis produces dozens of statistics that most readers can’t interpret.",
-                    solution: "Defined each term up front, grouped the key features into six themes, and gave each theme a plain name and a one-line description.",
-                },
-                {
-                    problem: "The original study’s corpora weren’t available, so its results couldn’t be reused directly.",
-                    solution: "Rebuilt both corpora from the authors’ description, checked the new results against the published ones, and reported where they differ.",
-                },
-                {
-                    problem: "A recommendation built on statistics is only as credible as the analysis behind it.",
-                    solution: "Checked every feature with two taggers and robustness tests, and published the scripts so anyone can reproduce the results.",
-                },
             ],
             sample: { label: "Download the report (PDF)", href: "/samples/anthropic-research-articles-key-feature-analysis.pdf" },
         },
