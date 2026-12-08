@@ -50,6 +50,8 @@ export type ProjectPage = {
                                             // a picture that shows a result, under them. It opens href, the
                                             // whole picture it's cut from, or itself
   challenges?: { problem: string, solution: string }[], // three, each a sentence or two
+  decisions?: { name: string, description: string }[], // instead of challenges, under "Creative decisions":
+                                            // three, each a short bold name and one short sentence
   sample?: { label: string, href: string }, // the piece itself, to download: a PDF in public/samples/. Say what
                                             // downloads and its format: "Download the manual (PDF)"
 };

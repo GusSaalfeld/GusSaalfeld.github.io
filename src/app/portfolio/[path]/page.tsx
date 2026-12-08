@@ -292,6 +292,23 @@ export default async function ProjectPage({ params }: Props) {
         <Band className={SECTION_GAP}>{challenges}</Band>
       ))}
 
+      {/* For a piece better told by its choices than by problems solved: three short bullets, each a
+          bold name and one sentence. In the challenges' place */}
+      {page.decisions && (
+        <Band className={SECTION_GAP}>
+          <section>
+            <h2 className={`mb-6 ${HEADING}`}>Creative decisions</h2>
+            <ul className="flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
+              {page.decisions.map(({ name, description }) => (
+                <li key={name} className="text-pretty">
+                  <span className="font-sans font-semibold">{withItalics(name)}</span> {withItalics(description)}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Band>
+      )}
+
       {/* What the project produced: each document named, with what it is; a link once its file is
           added. In groups, each under its own heading, when the documents are many */}
       {groups.length > 0 && (

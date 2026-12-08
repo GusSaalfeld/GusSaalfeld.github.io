@@ -343,19 +343,10 @@ export const ProjectList: Project[] = [
                 { src: "/samples/previews/balatro-ante-mechanic-2.png", page: 2, alt: "The guide’s table of the score to beat in each blind of each ante" },
             ],
             summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
-            challenges: [
-                {
-                    problem: "Ante, blind, and stake are terms that new players don’t know yet.",
-                    solution: "Defined the ante in the first paragraph, and linked blinds, poker hands, and stakes to wiki pages for readers who want more.",
-                },
-                {
-                    problem: "“The score goes up exponentially” is easy to say and hard to feel.",
-                    solution: "Set the 600 points that beat the first boss against the 100,000 the last one needs, and added a table of the score for every blind.",
-                },
-                {
-                    problem: "Too many tips would spoil a game built on discovering your own strategies.",
-                    solution: "Gave one habit, checking whether a build can keep up with the later antes, and left the rest for players to find.",
-                },
+            decisions: [
+                { name: "Define it first.", description: "The ante is explained in the opening paragraph, with wiki links for the terms around it." },
+                { name: "Make the climb felt.", description: "The 600 points that beat the first boss sit against the 100,000 the last one needs." },
+                { name: "Leave room to discover.", description: "The guide gives one habit and leaves the rest of the strategy for players to find." },
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
         },
