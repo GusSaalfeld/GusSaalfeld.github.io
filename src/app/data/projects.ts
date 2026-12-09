@@ -47,7 +47,7 @@ export const ProjectList: Project[] = [
             documentsHeading: "",
             groupIntros: {
                 "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that do the same job.",
-                "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes our project. The study’s scripts and results are public. Anyone can download the project and run it again.\n\nYou can also run the project in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
+                "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes the study. The study’s scripts and results are public. Anyone can download the project and run it again.\n\nYou can also run the project in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
             },
             documents: [
                 { group: "The six themes", name: "First-hand reporting", description: "The articles report their own research in their own voice: far more first person than press releases, and few quotations (2.6% of words, against 22%)." },
