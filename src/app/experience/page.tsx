@@ -27,7 +27,7 @@ export default function Experience() {
         </div>
       </Band>
       <Band className={SECTION_GAP}>
-        <ExperienceList title="Work" roles={WorkList} />
+        <ExperienceList title="Work" roles={WorkList} ruled />
       </Band>
       {/* Education next: the 2026 graduate course shows the move into writing is current. From lg up
           the tools sit beside it in a narrow column, so the page ends sooner; below lg they follow */}

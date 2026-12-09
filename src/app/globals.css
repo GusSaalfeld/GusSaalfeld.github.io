@@ -146,3 +146,31 @@ main:focus {
   height: 1.5px;
   background-image: repeating-linear-gradient(90deg, var(--quiet-muted) 0 8px, transparent 8px 14px);
 }
+
+/* The split thumbnail (selected-work.tsx): two whole squares stacked, the piece underneath and its
+   topic on top, the topic's bottom-right half masked so the two read as one picture cut on the
+   diagonal. Hovering the row, or focusing its link, slides them apart along the diagonal, each by
+   an eighth of its size, and the mask moves with the slide so the cut line stays put on the page:
+   each square uncovers more of itself and neither covers the other. The mask's cut corners end a
+   quarter along the edges, which, with each square moved an eighth, is where the cut began. Move
+   and mask share one timing so the cut stays still throughout, and the mask has five corners at
+   rest and at the end so the browser moves each corner in a straight line. */
+.split-square {
+  --split-move: 400ms cubic-bezier(0.65, 0, 0.35, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--quiet-rule);
+  background: white;
+  transition: translate var(--split-move), clip-path var(--split-move), border-color 150ms;
+}
+.split-topic { clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%, 0 100%); }
+.group:is(:hover, :has(a:focus-visible)) .split-live { border-color: var(--quiet-link); }
+.group:is(:hover, :has(a:focus-visible)) .split-live.split-work { translate: 12.5% 12.5%; }
+.group:is(:hover, :has(a:focus-visible)) .split-live.split-topic {
+  translate: -12.5% -12.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 25%, 25% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-square { transition: none; }
+}

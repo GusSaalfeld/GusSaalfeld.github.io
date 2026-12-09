@@ -17,7 +17,7 @@ export const ProjectList: Project[] = [
         ready: true,
         title: "Is Anthropic communicating its research clearly?",
         hoverDescription: "A recommendation report that uses key feature analysis to show how Anthropic’s research articles make science plain and accessible.",
-        thumbnail: "/samples/previews/anthropic-research-articles-key-feature-analysis-thumb.png", // the top of its first page
+        thumbnail: "/samples/anthropic-research/chart-thumb.png", // the study’s chart: its title, set larger so it reads at thumbnail size, over the top of the plot (scripts/chart-thumb.py)
         genre: "Recommendation report",
         // DRAFT: from the report itself. Check each line. The study's code and data are public on GitHub
         page: {
@@ -46,7 +46,7 @@ export const ProjectList: Project[] = [
             // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
             groupIntros: {
-                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that work together to communicate something.",
+                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each theme is a group of language features that work together to communicate something.",
                 "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes the study. The study’s scripts and results are public. A file is included on how to download and run the study for yourself.\n\nYou can also run the study in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
             },
             documents: [
@@ -149,6 +149,7 @@ export const ProjectList: Project[] = [
         title: "Barista training manual",
         hoverDescription: "A training manual my café uses to train new baristas.",
         thumbnail: "/samples/previews/barista-training-manual-thumb.png", // the top of its first page
+        thumbnailTopic: "/samples/topics/latte-art.jpg", // placeholder: “Latte art 3” by Kim Sanso, CC0, Wikimedia Commons
         genre: "Training documentation",
         // DRAFT: from the manual itself. Check each line, and replace the placeholder picture
         page: {
@@ -187,6 +188,7 @@ export const ProjectList: Project[] = [
         title: "What happens when you type youtube.com into the web browser?",
         hoverDescription: "A beginner’s guide to what goes on behind the scenes whenever you look up a website in your web browser.",
         thumbnail: "/samples/previews/what-happens-when-you-type-youtube-com-thumb.png", // the top of its first page
+        thumbnailTopic: "/samples/topics/network-switch.jpg", // placeholder: “EthernetSwitch”, CC0, Wikimedia Commons
         genre: "Science and tech explainer",
         // DRAFT: from the piece itself. Check each line, and replace the placeholder picture
         page: {
@@ -259,6 +261,7 @@ export const ProjectList: Project[] = [
         title: "Building a home server and self-hosting services",
         hoverDescription: "A home server on Proxmox that runs its own router, network storage, and the open-source apps used every day, in place of commercial services.",
         thumbnail: "/samples/home-server/thumb.png", // the top-left of the system diagram
+        thumbnailTopic: "/samples/topics/dell-optiplex.jpg", // placeholder: “Dell Optiplex Tower” (an OptiPlex Micro), CC0, Wikimedia Commons
         genre: "Self-hosting",
         // From the 2026-11 rebuild: the layout and numbers are real. Addresses, ports, and hostnames
         // stay off the page; so does the download VM and the unused WireGuard server
@@ -298,6 +301,7 @@ export const ProjectList: Project[] = [
         title: "How to grow oyster mushrooms at home",
         hoverDescription: "A how-to guide that walks beginners through growing oyster mushrooms at home.",
         thumbnail: "/samples/previews/growing-oyster-mushrooms-at-home-thumb.png", // the top of its first page
+        thumbnailTopic: "/samples/topics/oyster-mushrooms.jpg", // placeholder: “Pleurotus ostreatus” by Bernard Spragg, public domain, Wikimedia Commons
         genre: "How-to guide",
         // DRAFT: from the guide itself. Check each line, and replace the placeholder picture
         page: {
@@ -331,6 +335,7 @@ export const ProjectList: Project[] = [
         title: "A beginner’s guide to Balatro’s ante mechanic",
         hoverDescription: "A game mechanics explainer that teaches new *Balatro* players how antes work, so their runs last longer.",
         thumbnail: "/samples/previews/balatro-ante-mechanic-thumb.png", // the top of its first page
+        thumbnailTopic: "/samples/balatro/cover-thumb.jpg", // the game’s logo, from its cover art on Wikipedia
         genre: "Game mechanics explainer",
         // DRAFT: from the guide itself. Check each line, and the date
         page: {
@@ -359,6 +364,7 @@ export const ProjectList: Project[] = [
         title: "Short stories and a research project on computer science fiction",
         hoverDescription: "Two short stories, and a research project on writing fiction that turns computer science concepts into stories.",
         thumbnail: "/samples/previews/short-stories-thumb.png", // the top of the first story
+        thumbnailTopic: "/samples/topics/amazing-stories-1926.jpg", // placeholder: Amazing Stories, April 1926, cover by Frank R. Paul, public domain
         genre: "Creative writing",
         // Two things on one page, as creative writing is a side note here: two stories, and the research
         // grant, shown by its proposal and talk (the story written for it is lost). No outcomes or

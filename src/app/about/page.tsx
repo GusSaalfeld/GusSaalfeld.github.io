@@ -26,17 +26,23 @@ export default function About() {
               square original so it holds its own beside the text, centred on me; on phones a
               shorter landscape crop, so the opening line shows on the first screen */}
           {/* From md up it stays in view while the text beside it scrolls, below the navbar, so a
-              longer text doesn't leave the photo stranded above a gap */}
-          <div className="photo-grade relative aspect-[3/2] overflow-hidden md:sticky md:top-24 md:aspect-[4/5]">
-            <Image
-              src="/hero2.jpg"
-              alt="Clam digging on a tidal flat beneath a wooden pier"
-              fill
-              sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 100vw"
-              priority
-              className="object-cover object-[50%_45%] md:object-[25%_50%]"
-            />
-          </div>
+              longer text doesn't leave the photo stranded above a gap. The caption, centred under the
+              photo, stays with it */}
+          <figure className="md:sticky md:top-24">
+            <div className="photo-grade relative aspect-[3/2] overflow-hidden md:aspect-[4/5]">
+              <Image
+                src="/hero2.jpg"
+                alt="Clam digging on a tidal flat beneath a wooden pier"
+                fill
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 100vw"
+                priority
+                className="object-cover object-[50%_45%] md:object-[25%_50%]"
+              />
+            </div>
+            <figcaption className="mt-2 text-center text-sm leading-[1.45] text-quiet-muted text-pretty">
+              Raking for bay clams near Haystack Rock, Oregon.
+            </figcaption>
+          </figure>
         </Card>
       </Band>
       <Band className={SECTION_GAP}>
