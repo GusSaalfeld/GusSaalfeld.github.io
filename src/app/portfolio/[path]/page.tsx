@@ -310,7 +310,7 @@ export default async function ProjectPage({ params }: Props) {
       {page.decisions && (
         <Band className={SECTION_GAP}>
           <section>
-            <h2 className={`mb-6 ${HEADING}`}>Creative decisions</h2>
+            <h2 className={`mb-6 ${HEADING}`}>Writing decisions</h2>
             <ul className="flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
               {page.decisions.map((decision) => (
                 <li key={decision} className="text-pretty">{withItalics(decision)}</li>
