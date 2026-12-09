@@ -8,9 +8,10 @@ import SlimeCanvas from "@/app/components/slime-canvas";
 import type { Metadata } from "next";
 import type { RGB } from "@/app/lib/slime/SlimeSettings";
 
-// Archivo, heavy and wide, for the name and headings; Source Serif 4, a reading face, for everything else
+// Archivo, heavy and wide, for the name and headings; Source Serif 4, a reading face, for everything else.
+// Source Serif loads its true italic too, for titles of works and subtitles, rather than a slanted roman
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const sourceSerif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--font-source-serif" });
+const sourceSerif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"], variable: "--font-source-serif" });
 
 // The slime only shows in the two banners around the content (SlimeBanner). Quiet, like an ink
 // drawing: green veins on a sage a shade darker than the paper, fine-grained from the higher

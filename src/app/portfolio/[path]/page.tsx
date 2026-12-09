@@ -123,9 +123,10 @@ export default async function ProjectPage({ params }: Props) {
 
         <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
           {project.title}
-          {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
+          {/* A long title's second part, on its own line: the reading serif in italic, light and muted
+              against the heavy sans title, so it reads as secondary without being small */}
           {page.subtitle && (
-            <span className="mt-2 block text-2xl font-semibold leading-[1.25] tracking-normal text-quiet-muted">{page.subtitle}</span>
+            <span className="mt-2 block font-serif text-[1.625rem] font-normal italic leading-[1.3] tracking-normal text-quiet-muted">{page.subtitle}</span>
           )}
         </h1>
         {/* The kind of work in ink, then when, muted, as in the lists */}

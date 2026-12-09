@@ -41,7 +41,7 @@ export const ProjectList: Project[] = [
                 group: "The six themes",
             },
             subtitle: "Key feature analysis of Anthropic’s research articles vs. scientific press releases and student academic writing",
-            summaryLink: { text: "View the study itself here", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis" },
+            summaryLink: { text: "View the study here", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis" },
             summary: "A 25-page report that compares 110 of Anthropic’s research articles with science press releases and student papers, and finds six themes that keep its science writing plain. It replicates Batchelor and Smith’s (2026) key feature analysis of science writing, then extends it to Anthropic’s articles.",
             // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
