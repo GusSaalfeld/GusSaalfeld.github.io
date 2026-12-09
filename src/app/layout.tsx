@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import type { RGB } from "@/app/lib/slime/SlimeSettings";
 
 // Archivo, heavy and wide, for the name and headings; Source Serif 4, a reading face, for everything else.
-// Source Serif loads its true italic too, for titles of works and subtitles, rather than a slanted roman
+// Source Serif loads its true italic too, for titles of works, rather than a slanted roman
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const sourceSerif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"], variable: "--font-source-serif" });
 

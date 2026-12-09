@@ -83,17 +83,17 @@ export default async function ProjectPage({ params }: Props) {
   );
 
   // A chart from the work, whole rather than cropped like the previews, so it can be read at a
-  // glance. Narrower than the page, so a tall chart stays within about a screen. Under the previews,
-  // or under the documents of the group it belongs to
+  // glance. Narrower than the page and centred in it, so a tall chart stays within about a screen.
+  // Under the previews, or under the documents of the group it belongs to
   const figure = page.figure && (
-    <figure className="mt-12 max-w-[42rem]">
+    <figure className="mx-auto mt-12 max-w-[36rem]">
       <a href={page.figure.href ?? page.figure.src} className="block border border-quiet-rule bg-white hover:border-quiet-link">
         <Image
           src={page.figure.src}
           alt={page.figure.alt}
           width={page.figure.width}
           height={page.figure.height}
-          sizes="(min-width: 768px) 672px, 100vw"
+          sizes="(min-width: 768px) 576px, 100vw"
           className="block h-auto w-full"
         />
       </a>
@@ -123,10 +123,9 @@ export default async function ProjectPage({ params }: Props) {
 
         <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
           {project.title}
-          {/* A long title's second part, on its own line: the reading serif in italic, light and muted
-              against the heavy sans title, so it reads as secondary without being small */}
+          {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
           {page.subtitle && (
-            <span className="mt-2 block font-serif text-[1.625rem] font-normal italic leading-[1.3] tracking-normal text-quiet-muted">{page.subtitle}</span>
+            <span className="mt-2 block text-2xl font-semibold leading-[1.25] tracking-normal text-quiet-muted">{page.subtitle}</span>
           )}
         </h1>
         {/* The kind of work in ink, then when, muted, as in the lists */}
