@@ -66,6 +66,10 @@ export default async function ProjectPage({ params }: Props) {
     if (group) group.documents.push(doc);
     else groups.push({ name: doc.group, documents: [doc] });
   }
+  // A group can be text alone, with an intro and no documents: it follows the others
+  for (const name of Object.keys(page.groupIntros ?? {})) {
+    if (!groups.some((g) => g.name === name)) groups.push({ name, documents: [] });
+  }
 
   // The decisions behind the piece: each problem in bold, with what I did about it beneath
   const challenges = page.challenges && (
@@ -332,13 +336,18 @@ export default async function ProjectPage({ params }: Props) {
                 // take the left column and the video the right, as the summary and video do up top
                 const intro = group.name ? page.groupIntros?.[group.name] : undefined;
                 const video = page.youtube?.group && page.youtube.group === group.name ? page.youtube : undefined;
-                const list = (
+                const list = group.documents.length > 0 && (
                   <ul className={`grid gap-x-8 gap-y-6 ${video ? "" : "max-w-[62rem] md:grid-cols-2"}`}>
                     {group.documents.map((doc) => <DocumentItem key={doc.name} doc={doc} />)}
                   </ul>
                 );
+                // Paragraphs split at blank lines; links written [like this](href)
                 const introText = intro && (
-                  <p className="mb-6 max-w-[62ch] text-lg leading-[1.55] text-quiet-ink text-pretty">{withItalics(intro)}</p>
+                  <div className={`flex max-w-[62ch] flex-col gap-4 ${list ? "mb-6" : ""}`}>
+                    {intro.split(/\n\s*\n/).map((paragraph) => (
+                      <p key={paragraph} className="text-lg leading-[1.55] text-quiet-ink text-pretty">{withItalics(paragraph)}</p>
+                    ))}
+                  </div>
                 );
                 return (
                   <div key={group.name ?? ""}>

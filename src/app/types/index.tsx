@@ -41,7 +41,9 @@ export type ProjectPage = {
                                             // instead. It opens href, or itself
   documentsHeading?: string,  // the heading over the documents, when "What I delivered" doesn't fit. Empty
                               // leaves it out, making each group's name a main heading
-  groupIntros?: Record<string, string>, // a few sentences opening a group of documents, by its name  // the heading over the documents, when "What I delivered" doesn't fit
+  groupIntros?: Record<string, string>, // a few sentences opening a group of documents, by its name. Blank
+                                        // lines split paragraphs; [label](href) makes a link. A group
+                                        // named here without documents shows its text alone, after the others
   documents?: { name: string, description: string, href?: string, group?: string, links?: { label: string, href: string }[] }[],
                                             // what the project produced, each with a line on what it is. One
                                             // with an href links to its file; one made of several files links

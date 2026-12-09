@@ -47,7 +47,7 @@ export const ProjectList: Project[] = [
             documentsHeading: "",
             groupIntros: {
                 "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that do the same job.",
-                "Reproduce the study": "The study’s scripts and results are public, with a summary of the method. Anyone can download the project and run it again.",
+                "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes our project. The study’s scripts and results are public. Anyone can download the project and run it again.\n\nYou can also run the project in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
             },
             documents: [
                 { group: "The six themes", name: "First-hand reporting", description: "The articles report their own research in their own voice: far more first person than press releases, and few quotations (2.6% of words, against 22%)." },
@@ -56,7 +56,6 @@ export const ProjectList: Project[] = [
                 { group: "The six themes", name: "Shorter words, varied vocabulary", description: "Much shorter words than in press releases, with a vocabulary at least as varied." },
                 { group: "The six themes", name: "No “scientific style”", description: "Fewer passives, and fewer uses of *the*, than in either press releases or student reports." },
                 { group: "The six themes", name: "Stance about forecasts and plans", description: "More *will* and *would* than in press releases, about what will or would happen. About half describe how an AI system behaves." },
-                { group: "Reproduce the study", name: "anthropic-key-feature-analysis", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis", description: "The scripts that download, clean, and analyse each corpus, and the results they produce. On GitHub." },
             ],
             sample: { label: "Download the report (PDF)", href: "/samples/anthropic-research-articles-key-feature-analysis.pdf" },
         },
@@ -346,8 +345,8 @@ export const ProjectList: Project[] = [
             ],
             summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
             decisions: [
-                "Define terms early.",
-                "Give a sense of the exponential difficulty curve.",
+                "Define terms early: ante, blind, and stake.",
+                "Communicate to readers the game’s exponential difficulty curve.",
                 "Leave enough detail out to tempt the reader into playing.",
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
