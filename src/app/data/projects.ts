@@ -347,7 +347,7 @@ export const ProjectList: Project[] = [
             decisions: [
                 "Define terms early: ante, blind, and stake.",
                 "Point readers to related topics using hyperlinks to other articles, tightening the focus of the article.",
-                "Convey to readers that the game gets exponentially difficult.",
+                "Convey to readers that the game gets exponentially more difficult.",
                 "Leave just enough out to tempt the reader into playing.",
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
