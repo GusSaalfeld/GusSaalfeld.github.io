@@ -305,7 +305,7 @@ export default async function ProjectPage({ params }: Props) {
         <Band className={SECTION_GAP}>{challenges}</Band>
       ))}
 
-      {/* For a piece better told by its choices than by problems solved: three short bullets, one
+      {/* For a piece better told by its choices than by problems solved: a few short bullets, one
           plain sentence each. In the challenges' place */}
       {page.decisions && (
         <Band className={SECTION_GAP}>
