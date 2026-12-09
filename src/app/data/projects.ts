@@ -348,7 +348,7 @@ export const ProjectList: Project[] = [
                 "Define terms early: ante, blind, and stake.",
                 "Use wiki-style hyperlinks to point readers to related topics that were beyond the limited scope of the article.",
                 "Communicate to readers the game’s exponential difficulty curve.",
-                "Leave enough detail out to tempt the reader into playing.",
+                "Leave just enough out to tempt the reader into playing.",
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
         },
