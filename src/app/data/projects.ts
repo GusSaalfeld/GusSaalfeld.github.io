@@ -346,7 +346,7 @@ export const ProjectList: Project[] = [
             summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
             decisions: [
                 "Define terms early: ante, blind, and stake.",
-                "Use wiki-style hyperlinks to point readers to related topics that were beyond the limited scope of the article.",
+                "Point readers to related topics using hyperlinks to other articles, tightening the focus of the article.",
                 "Communicate to readers the game’s exponential difficulty curve.",
                 "Leave just enough out to tempt the reader into playing.",
             ],
