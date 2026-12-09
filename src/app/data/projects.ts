@@ -346,9 +346,9 @@ export const ProjectList: Project[] = [
             ],
             summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
             decisions: [
-                { name: "Define it first.", description: "The ante is explained in the opening paragraph, with wiki links for the terms around it." },
-                { name: "Make the climb felt.", description: "The 600 points that beat the first boss sit against the 100,000 the last one needs." },
-                { name: "Leave room to discover.", description: "The guide gives one habit and leaves the rest of the strategy for players to find." },
+                "Define terms early.",
+                "Give a sense of the exponential difficulty curve.",
+                "Leave enough detail out to tempt the reader into playing.",
             ],
             sample: { label: "Download the guide (PDF)", href: "/samples/balatro-ante-mechanic.pdf" },
         },

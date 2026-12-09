@@ -301,17 +301,15 @@ export default async function ProjectPage({ params }: Props) {
         <Band className={SECTION_GAP}>{challenges}</Band>
       ))}
 
-      {/* For a piece better told by its choices than by problems solved: three short bullets, each a
-          bold name and one sentence. In the challenges' place */}
+      {/* For a piece better told by its choices than by problems solved: three short bullets, one
+          plain sentence each. In the challenges' place */}
       {page.decisions && (
         <Band className={SECTION_GAP}>
           <section>
             <h2 className={`mb-6 ${HEADING}`}>Creative decisions</h2>
             <ul className="flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
-              {page.decisions.map(({ name, description }) => (
-                <li key={name} className="text-pretty">
-                  <span className="font-sans font-semibold">{withItalics(name)}</span> {withItalics(description)}
-                </li>
+              {page.decisions.map((decision) => (
+                <li key={decision} className="text-pretty">{withItalics(decision)}</li>
               ))}
             </ul>
           </section>
