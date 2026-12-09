@@ -46,7 +46,7 @@ export const ProjectList: Project[] = [
             // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
             groupIntros: {
-                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that do the same job.",
+                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each is a group of language features that work together to communicate something.",
                 "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes the study. The study’s scripts and results are public. A file is included on how to download and run the study for yourself.\n\nYou can also run the study in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
             },
             documents: [
