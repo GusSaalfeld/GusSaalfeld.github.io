@@ -22,8 +22,12 @@ const RESIZE_MODE: "cover" | "stretch" | "crop" = "cover";
 // screen refreshes. Without this, a 144 Hz display would run 2.4x faster than a 60 Hz one.
 const MAX_FRAME_SECONDS = 0.05; // after a stall (hidden tab), catch up at most this much
 
-// Warmup runs this many steps per animation frame, so a long warmup never freezes the page.
-const WARMUP_STEPS_PER_FRAME = 60;
+// Warmup runs as many steps per animation frame as the graphics card has time for, between one and
+// this many, finding the number as it goes (see frame()). A fixed large number (it was 60) kept the
+// card busy for seconds while the page was first being drawn, so the page froze and flickered
+const WARMUP_MAX_STEPS = 8;
+const WARMUP_FAST_MS = 25; // frames quicker than this leave room for more steps
+const WARMUP_SLOW_MS = 40; // frames slower than this need fewer
 const WARMUP_FADE_SECONDS = 4; // fade-in once the warmup finishes
 
 // After this long without pointer movement, the torch drifts on its own
@@ -79,6 +83,8 @@ export class SlimeSim {
   private lastTime = 0;           // ms timestamp of the previous frame(), 0 = none yet
   private owed = 0;               // ticks owed from earlier frames (fractional)
   private warmupLeft = 0;         // hidden steps still to run before the next picture
+  private warmupSteps = 1;        // how many of them to run in the next frame
+  private fence: WebGLSync | null = null; // signalled once the graphics card finishes the last frame
 
   // width and height are the CSS size of the area the canvas will fill.
   constructor(canvas: HTMLCanvasElement, width: number, height: number, settings: Partial<SlimeSettings> = {}) {
@@ -91,6 +97,10 @@ export class SlimeSim {
 
     if (!this.renderer.isWebgl2 || !gl.getExtension("EXT_color_buffer_float")) {
       throw new Error("WebGL2 with float render targets is required");
+    }
+    if (softwareGraphics(gl)) {
+      this.dispose();
+      throw new Error("WebGL is drawn by the processor, which is too slow");
     }
 
     const quad = new Triangle(gl);
@@ -212,6 +222,7 @@ export class SlimeSim {
     const { warmupSeconds, fixedTimeStep, stepsPerFrame } = this.settings;
     const ticks = Math.round(Math.max(0, warmupSeconds) / Math.max(fixedTimeStep, 1e-4));
     this.warmupLeft = ticks * Math.max(1, Math.round(stepsPerFrame));
+    this.warmupSteps = 1;
     if (this.warmupLeft === 0) return;
     const style = this.gl.canvas.style;
     style.transition = "none";
@@ -360,10 +371,30 @@ export class SlimeSim {
     for (const tex of target.textures) this.gl.deleteTexture(tex.texture);
   }
 
-  // Call once per animation frame with the timestamp requestAnimationFrame provides.
+  // Whether the graphics card has finished the last frame. Until it has, don't call frame(): more
+  // work would only queue up, and the browser needs the same card to draw the page. Never true again
+  // once the context is lost
+  ready() {
+    if (!this.fence) return true;
+    if (this.gl.getSyncParameter(this.fence, this.gl.SYNC_STATUS) !== this.gl.SIGNALED) return false;
+    this.gl.deleteSync(this.fence);
+    this.fence = null;
+    return true;
+  }
+
+  // Call once per animation frame, if ready(), with the timestamp requestAnimationFrame provides.
   frame(now: number) {
+    this.advance(now);
+    this.fence = this.gl.fenceSync(this.gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    this.gl.flush(); // send the work now, so the fence can be reached
+  }
+
+  private advance(now: number) {
     if (this.warmupLeft > 0) {
-      const steps = Math.min(this.warmupLeft, WARMUP_STEPS_PER_FRAME);
+      const took = this.lastTime ? now - this.lastTime : 0;
+      if (took > WARMUP_SLOW_MS) this.warmupSteps = Math.max(1, this.warmupSteps >> 1);
+      else if (took > 0 && took < WARMUP_FAST_MS) this.warmupSteps = Math.min(WARMUP_MAX_STEPS, this.warmupSteps + 1);
+      const steps = Math.min(this.warmupLeft, this.warmupSteps);
       for (let i = 0; i < steps; i++) this.simulate();
       this.warmupLeft -= steps;
       this.lastTime = now; // time spent warming up is not owed afterwards
@@ -628,4 +659,13 @@ export class SlimeSim {
   dispose() {
     this.renderer.gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
+}
+
+// Whether WebGL is drawn by the processor rather than a graphics card: a computer without a working
+// GPU driver, or a browser that's blocked it. There the simulation is so slow that its first frame
+// alone can freeze the page for seconds, before it can be timed, so it doesn't start at all
+function softwareGraphics(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
 }

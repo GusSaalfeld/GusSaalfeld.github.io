@@ -25,105 +25,147 @@ export default function SlimeCanvas({ settings }: { settings?: Partial<SlimeSett
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (softwareGraphics()) return; // the page background shows instead
-
-    // A fresh canvas per mount, because dispose() loses the context for good.
     const host = hostRef.current!;
-    const canvas = document.createElement("canvas");
-    canvas.style.display = "block";
-    host.appendChild(canvas);
 
-    let sim: SlimeSim;
-    try {
-      sim = new SlimeSim(canvas, host.clientWidth, host.clientHeight, settingsRef.current ?? undefined);
-    } catch {
-      canvas.remove(); // no WebGL2: the page background shows instead
-      return;
-    }
-    simRef.current = sim;
+    // Sets the simulation going. Returns what undoes it
+    const begin = () => {
+      // A fresh canvas per mount, because dispose() loses the context for good.
+      const canvas = document.createElement("canvas");
+      canvas.style.display = "block";
+      host.appendChild(canvas);
 
-    // Follow the container's size straight away, carrying the slime over, and redraw before the
-    // browser paints. Waiting for a resize to settle would leave the old picture stretched meanwhile.
-    // The observer fires at most once a frame, so a window drag costs a texture copy per frame
-    const observer = new ResizeObserver(() => {
-      if (host.clientWidth > 0 && host.clientHeight > 0) {
-        sim.resize(host.clientWidth, host.clientHeight);
-        sim.redraw();
+      let sim: SlimeSim;
+      try {
+        sim = new SlimeSim(canvas, host.clientWidth, host.clientHeight, settingsRef.current ?? undefined);
+      } catch {
+        canvas.remove(); // no WebGL2, or no graphics card: the page background shows instead
+        return () => {};
       }
-    });
-    observer.observe(host);
+      simRef.current = sim;
 
-    // Tell the simulation what the page covers, so starfish sit only where they can be seen.
-    // Mark an element data-slime-cover to keep starfish out from behind it, or
-    // data-slime-cover="column" for content that scrolls: it covers its full width from the top
-    // of the screen to the bottom, since scrolling moves it over every height. Measured twice
-    // a second, which also catches resizes and page changes.
-    const measureCovers = () => {
-      const boxes = [...document.querySelectorAll<HTMLElement>("[data-slime-cover]")].map((el) => {
-        const r = el.getBoundingClientRect();
-        return el.dataset.slimeCover === "column"
-          ? { left: r.left, right: r.right, top: 0, bottom: host.clientHeight }
-          : { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      // Follow the container's size straight away, carrying the slime over, and redraw before the
+      // browser paints. Waiting for a resize to settle would leave the old picture stretched meanwhile.
+      // The observer fires at most once a frame, so a window drag costs a texture copy per frame
+      const observer = new ResizeObserver(() => {
+        if (host.clientWidth > 0 && host.clientHeight > 0) {
+          sim.resize(host.clientWidth, host.clientHeight);
+          sim.redraw();
+        }
       });
-      sim.setCovers(boxes, host.clientWidth, host.clientHeight);
+      observer.observe(host);
 
-      // The petri dish fills the element marked data-slime-dish, a circle inside its box
-      const dish = document.querySelector<HTMLElement>("[data-slime-dish]")?.getBoundingClientRect();
-      if (dish) {
-        sim.setDish(dish.left + dish.width / 2, dish.top + dish.height / 2, Math.min(dish.width, dish.height) / 2,
-          host.clientWidth, host.clientHeight);
-      }
+      // Tell the simulation what the page covers, so starfish sit only where they can be seen.
+      // Mark an element data-slime-cover to keep starfish out from behind it, or
+      // data-slime-cover="column" for content that scrolls: it covers its full width from the top
+      // of the screen to the bottom, since scrolling moves it over every height. Measured twice
+      // a second, which also catches resizes and page changes.
+      const measureCovers = () => {
+        const boxes = [...document.querySelectorAll<HTMLElement>("[data-slime-cover]")].map((el) => {
+          const r = el.getBoundingClientRect();
+          return el.dataset.slimeCover === "column"
+            ? { left: r.left, right: r.right, top: 0, bottom: host.clientHeight }
+            : { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        });
+        sim.setCovers(boxes, host.clientWidth, host.clientHeight);
+
+        // The petri dish fills the element marked data-slime-dish, a circle inside its box
+        const dish = document.querySelector<HTMLElement>("[data-slime-dish]")?.getBoundingClientRect();
+        if (dish) {
+          sim.setDish(dish.left + dish.width / 2, dish.top + dish.height / 2, Math.min(dish.width, dish.height) / 2,
+            host.clientWidth, host.clientHeight);
+        }
+      };
+      measureCovers();
+      const coverTimer = window.setInterval(measureCovers, 500);
+
+      // The torch follows the pointer. The canvas fills the window, so client coordinates are canvas coordinates
+      const onPointerMove = (e: PointerEvent) => sim.setPointer(e.clientX, e.clientY, host.clientWidth, host.clientHeight);
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+      // Ring the oat for whichever project the page points to
+      const onFocus = (e: Event) => sim.setFocus((e as CustomEvent<FocusDetail>).detail.index);
+      window.addEventListener(FOCUS_EVENT, onFocus);
+
+      // A device that can't keep up gets a still picture instead of a sluggish page. Frames are
+      // counted over every two seconds, for as long as the page is open, and fewer than 12 a second
+      // pauses the simulation where it is. The last picture stays, so the banners and the name still
+      // show the slime (or the plain background, during the warmup). A computer that was only busy for
+      // a moment, such as just after it starts, gets two more tries; after that the slime stays still
+      let raf = 0;
+      let retry = 0;
+      let pauses = 0;
+      let countFrom = 0; // when the current two seconds started, 0 = start them at the next frame
+      let frames = 0;
+      const root = document.documentElement.dataset; // data-slime says when it's paused, for testing
+      const loop = (now: number) => {
+        raf = requestAnimationFrame(loop);
+        if (sim.ready()) {
+          sim.frame(now);
+          frames++;
+        }
+        if (!countFrom) {
+          countFrom = now + 1000; // the first second, when the shaders compile, doesn't count
+        }
+        if (now < countFrom) frames = 0;
+        if (now - countFrom < 2000) return;
+        if (frames < 24) pause();
+        countFrom = now;
+        frames = 0;
+      };
+      const play = () => {
+        delete root.slime;
+        countFrom = 0;
+        raf = requestAnimationFrame(loop);
+      };
+      const pause = () => {
+        cancelAnimationFrame(raf);
+        pauses++;
+        root.slime = pauses < 3 ? "paused" : "stopped";
+        if (pauses < 3) retry = window.setTimeout(play, 5000 * pauses);
+      };
+      // A hidden tab gets no frames, which isn't slowness
+      const onVisibility = () => { countFrom = 0; };
+      document.addEventListener("visibilitychange", onVisibility);
+
+      // The graphics driver can restart and take the picture with it. Show the plain background
+      const onLost = () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(retry);
+        root.slime = "stopped";
+        canvas.style.transition = "none";
+        canvas.style.opacity = "0";
+      };
+      canvas.addEventListener("webglcontextlost", onLost);
+
+      play();
+
+      return () => {
+        window.clearInterval(coverTimer);
+        window.clearTimeout(retry);
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener(FOCUS_EVENT, onFocus);
+        document.removeEventListener("visibilitychange", onVisibility);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        observer.disconnect();
+        cancelAnimationFrame(raf);
+        sim.dispose();
+        canvas.remove();
+        simRef.current = null;
+      };
     };
-    measureCovers();
-    const coverTimer = window.setInterval(measureCovers, 500);
 
-    // The torch follows the pointer. The canvas fills the window, so client coordinates are canvas coordinates
-    const onPointerMove = (e: PointerEvent) => sim.setPointer(e.clientX, e.clientY, host.clientWidth, host.clientHeight);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
-    // Ring the oat for whichever project the page points to
-    const onFocus = (e: Event) => sim.setFocus((e as CustomEvent<FocusDetail>).detail.index);
-    window.addEventListener(FOCUS_EVENT, onFocus);
-
-    // A device that can't keep up gets a still picture instead of a sluggish page. Frames are timed
-    // for four seconds, starting a second after the page has finished loading, so the page's own
-    // loading work isn't held against the slime (the warmup counts: it's the same work, hidden).
-    // A typical frame slower than 12 a second stops the simulation where it is, and so does any
-    // single frame over half a second at any time. The last picture stays, so the banners and the
-    // name still show the slime
-    let raf = 0;
-    let stopped = false;
-    const times: number[] = [];
-    let last = 0;
-    let judgeFrom = Infinity;
-    const startJudging = () => { judgeFrom = performance.now() + 1000; };
-    if (document.readyState === "complete") startJudging();
-    else window.addEventListener("load", startJudging, { once: true });
-    const loop = (now: number) => {
-      const t0 = performance.now();
-      sim.frame(now);
-      const spent = performance.now() - t0;
-      if (spent > 500) stopped = true; // the page froze
-      if (now >= judgeFrom && now < judgeFrom + 4000) {
-        if (last) times.push(Math.max(now - last, spent));
-        if (times.length >= 24 && median(times) > 1000 / 12) stopped = true;
-      }
-      last = now;
-      if (!stopped) raf = requestAnimationFrame(loop);
-      else document.documentElement.dataset.slime = "stopped"; // for testing: the slime gave up here
-    };
-    loop(performance.now());
+    // Wait until the page has loaded and been drawn, so setting up the slime doesn't hold that up or
+    // make it flicker. It fades in from the plain background, so starting late doesn't show
+    let end = () => {};
+    let timer = 0;
+    const beginSoon = () => { timer = window.setTimeout(() => { end = begin(); }, 300); };
+    if (document.readyState === "complete") beginSoon();
+    else window.addEventListener("load", beginSoon, { once: true });
 
     return () => {
-      window.removeEventListener("load", startJudging);
-      window.clearInterval(coverTimer);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener(FOCUS_EVENT, onFocus);
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-      sim.dispose();
-      canvas.remove();
-      simRef.current = null;
+      window.removeEventListener("load", beginSoon);
+      window.clearTimeout(timer);
+      end();
     };
   }, []);
 
@@ -138,21 +180,4 @@ export default function SlimeCanvas({ settings }: { settings?: Partial<SlimeSett
   // As tall as the screen gets (lvh): on phones the browser's address bar slides in and out as the
   // page scrolls, and sizing to the largest height means that never counts as a resize
   return <div ref={hostRef} aria-hidden className="fixed inset-x-0 top-0 h-lvh -z-10" style={{ background: `rgb(${r} ${g} ${b})` }} />;
-}
-
-function median(values: number[]) {
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
-}
-
-// Whether WebGL is drawn by the processor rather than a graphics card: a computer without a working
-// GPU driver, or a browser that's blocked it. There the simulation is so slow that its first frame
-// alone can freeze the page for seconds, before it can be timed, so it doesn't start at all
-function softwareGraphics() {
-  const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) return false; // no WebGL2: SlimeSim fails to start, and the background shows anyway
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-  gl.getExtension("WEBGL_lose_context")?.loseContext(); // free it straight away
-  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
 }

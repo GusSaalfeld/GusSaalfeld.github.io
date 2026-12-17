@@ -30,6 +30,11 @@
   --font-serif: var(--font-source-serif);
 }
 
+/* Shows only if the browser is late drawing the rest, when it would otherwise be a flash of white */
+html {
+  background: var(--background);
+}
+
 body {
   color: var(--foreground);
   font-family: var(--font-source-serif), Georgia, serif;
@@ -99,7 +104,7 @@ body:has([data-no-contact]) #contact {
   display: none;
 }
 
-/* A title link stretched over its whole row (Selected work): the row draws the focus ring, so the
+/* A title link stretched over its whole row (Selected works): the row draws the focus ring, so the
    link itself doesn't draw a second one inside it */
 .stretched-link:focus-visible {
   outline: none;
