@@ -49,7 +49,7 @@ export const WorkList: Role[] = [
     {
         title: "Assistant software engineer",
         organization: "Software Engineering Institute",
-        dates: "2023",
+        dates: "2023–2024",
         points: [
             "Rewrote the team’s Confluence wiki, including its onboarding process for new members, which the team still uses today, and gave writing support to team members.",
             "Turned each goal I was given, such as migrating a server, into a timeline of Jira tickets with step-by-step instructions and a definition of done.",
@@ -69,7 +69,7 @@ export const WorkList: Role[] = [
     {
         title: "SURF research grant",
         organization: "Carnegie Mellon University",
-        dates: "2021–2022",
+        dates: "2021",
         points: [
             "Addressed the lack of computer science fiction by writing a short story that dramatizes the computer science concept of abstraction, showing readers how it shapes our world.",
         ],
