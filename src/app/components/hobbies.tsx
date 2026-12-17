@@ -20,7 +20,7 @@ type Hobby = {
 const HOBBIES: Hobby[] = [
   {
     name: "Rock climbing",
-    caption: "While I mostly boulder, here’s me climbing at Smith Rock, Oregon.",
+    caption: "Here’s me climbing at Smith Rock, Oregon.",
     photo: "/hobbies/rock-climbing.jpg",
     alt: "Climbing a tall rock face at Smith Rock, Oregon, on a rope, under a blue sky",
     focus: "50% 58%", // the climber, a little below the middle of the tall photo
@@ -36,7 +36,7 @@ const HOBBIES: Hobby[] = [
   },
   {
     name: "Juggling",
-    caption: "Recently, I learned to juggle three balls for about eight seconds. Now I’m working on juggling while reciting riddles, as a party trick.",
+    caption: "Recently, I learned to juggle three balls for about eight seconds.",
     // PLACEHOLDER: an animation of the three-ball cascade, until there's a photo or clip of me
     photo: "/placeholders/hobby-juggling.gif",
     alt: "An animated figure juggling three balls in a cascade",
@@ -53,10 +53,10 @@ const LINK = "text-quiet-link underline decoration-1 underline-offset-4 hover:de
 export default function Hobbies() {
   return (
     <section>
-      <h2 className="font-sans text-[2rem] font-bold leading-[1.15] tracking-[-0.01em] text-quiet-ink">
+      <h2 className="font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">
         Interests and hobbies
       </h2>
-      <p className="mt-6 max-w-[62ch] text-lg leading-[1.55] text-quiet-ink text-pretty">
+      <p className="mt-4 max-w-[62ch] text-lg leading-[1.55] text-quiet-ink text-pretty">
         When I&rsquo;m not writing, you can usually find me doing one of these.
       </p>
       {/* 24px under the sentence that introduces them, so it leads straight into them */}
@@ -80,10 +80,10 @@ export default function Hobbies() {
                 }}
               />
             </div>
-            <h3 className="mt-4 font-sans text-lg font-semibold leading-[1.3] text-quiet-ink">{hobby.name}</h3>
+            <h3 className="mt-4 font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">{hobby.name}</h3>
             <p className="mt-1 text-base leading-[1.55] text-quiet-muted text-pretty">{hobby.caption}</p>
             {hobby.credit && (
-              <p className="mt-1 text-sm leading-[1.5] text-quiet-muted">
+              <p className="mt-1 text-base leading-[1.45] text-quiet-muted">
                 <a href={hobby.credit.href} className="underline decoration-1 underline-offset-2 hover:text-quiet-link">{hobby.credit.text}</a>
               </p>
             )}

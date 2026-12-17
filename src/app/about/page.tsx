@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Band, { PAGE_TOP, SECTION_GAP } from "@/app/components/band";
+import Band, { END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import Card from "@/app/components/card";
 import Hobbies from "@/app/components/hobbies";
 
@@ -39,14 +39,16 @@ export default function About() {
                 className="object-cover object-[50%_45%] md:object-[25%_50%]"
               />
             </div>
-            <figcaption className="mt-2 text-center text-sm leading-[1.45] text-quiet-muted text-pretty">
+            <figcaption className="mt-2 text-center text-base leading-[1.45] text-quiet-muted text-pretty">
               Raking for bay clams near Haystack Rock, Oregon.
             </figcaption>
           </figure>
         </Card>
       </Band>
       <Band className={SECTION_GAP}>
-        <Hobbies />
+        <div className={END_RULE}>
+          <Hobbies />
+        </div>
       </Band>
     </>
   );

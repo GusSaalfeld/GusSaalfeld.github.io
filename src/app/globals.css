@@ -60,12 +60,48 @@ body {
    and 1366x768 laptops. Spacing tightens a step on them */
 @custom-variant short (@media (max-height: 800px));
 
+/* The space either side of the page's column: 24px, 48px from md up, or more where a phone held
+   sideways has its camera cutout there */
+@utility page-sides {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+  @variant md {
+    padding-left: max(3rem, env(safe-area-inset-left));
+    padding-right: max(3rem, env(safe-area-inset-right));
+  }
+}
+
+/* Text sizes, the same on every page and every screen. Use only these, one per job:
+     42px text-[2.625rem]  a page's title (the name on the portfolio page is larger still)
+     24px text-2xl         section headings
+     20px text-xl          a page's opening sentence, and the titles of items in a section
+     18px text-lg          body text
+     16px text-base        labels, facts, captions, navigation, buttons */
+
 /* The page's one column, centred: wide enough for the intro's text and photo side by side.
    The text inside stays left-aligned. Sections pad the screen's edges themselves */
 @utility column {
   width: 100%;
   max-width: 58rem;
   margin-inline: auto;
+}
+
+/* Paper that never lets the slime through by accident (Band). When the page is scrolled faster than
+   the browser can draw it, such as just after coming back to the tab, the parts not drawn yet are
+   see-through, and the slime behind the page flashes across the window. So the band and a plain
+   sheet of paper under it each get a layer of their own: a single flat colour needs no drawing, so
+   the sheet is always there, and the text arrives on it a moment later */
+.paper-backed {
+  position: relative;
+  will-change: transform;
+}
+.paper-backed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--quiet-paper);
+  will-change: transform;
 }
 
 /* Text the slime shows through. The box is paper and the letters are black; lighten keeps

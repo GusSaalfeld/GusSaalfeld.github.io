@@ -25,8 +25,8 @@ export default function Card({ title, description, children, mediaFirst, pageTit
     <section className={`grid gap-y-6 ${children ? `${mediaFirst ? "md:grid-cols-[9fr_11fr]" : "md:grid-cols-[11fr_9fr]"} md:grid-rows-[auto_1fr] md:gap-x-12` : ""}`}>
       {title && (
         <Heading
-          className={`max-w-[24ch] font-sans font-bold leading-[1.15] text-quiet-ink text-balance ${textColumn} md:row-start-1 ${
-            pageTitle ? "text-[2.625rem] tracking-[-0.02em]" : "text-[2rem] tracking-[-0.01em]"
+          className={`max-w-[24ch] font-sans font-bold text-quiet-ink text-balance ${textColumn} md:row-start-1 ${
+            pageTitle ? "text-[2.625rem] leading-[1.15] tracking-[-0.02em]" : "text-2xl leading-[1.25] tracking-[-0.01em]"
           }`}
         >
           {title}
@@ -36,11 +36,11 @@ export default function Card({ title, description, children, mediaFirst, pageTit
       {description && (
         <div className={`flex flex-col gap-6 max-w-[62ch] ${textColumn} md:row-start-2`}>
           {[description].flat().map((paragraph, i) => (
-            // A serif reads best with a little more leading. A page's lede is a step up, at 24px
+            // A serif reads best with a little more leading. A page's lede is a step up, at 20px
             <p
               key={i}
               className={`text-quiet-ink text-pretty ${
-                pageTitle && i === 0 ? "text-xl md:text-2xl md:short:text-xl leading-[1.4]" : "text-lg leading-[1.55]"
+                pageTitle && i === 0 ? "text-xl leading-[1.45]" : "text-lg leading-[1.55]"
               }`}
             >
               {paragraph}

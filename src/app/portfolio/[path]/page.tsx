@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return project ? { title: project.title, description: project.page && plain(project.page.summary) } : {};
 }
 
-const HEADING = "font-sans text-[2rem] font-bold leading-[1.15] tracking-[-0.01em] text-quiet-ink";
+const HEADING = "font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink";
 const LINK = "underline decoration-1 underline-offset-4 hover:text-quiet-link hover:decoration-2";
 
 export default async function ProjectPage({ params }: Props) {
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
   // The decisions behind the piece: each problem in bold, with what I did about it beneath
   const challenges = page.challenges && (
     <section>
-      <h2 className={`mb-6 ${HEADING}`}>Challenges</h2>
+      <h2 className={`mb-4 ${HEADING}`}>Challenges</h2>
       <ul className="flex max-w-[62ch] flex-col gap-6">
         {page.challenges.map(({ problem, solution }) => (
           <li key={problem}>
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
           className="block h-auto w-full"
         />
       </a>
-      <figcaption className="mt-2 max-w-[62ch] text-sm leading-[1.45] text-quiet-muted text-pretty">{withItalics(page.figure.caption)}</figcaption>
+      <figcaption className="mt-2 max-w-[62ch] text-base leading-[1.45] text-quiet-muted text-pretty">{withItalics(page.figure.caption)}</figcaption>
     </figure>
   );
 
@@ -129,7 +129,7 @@ export default async function ProjectPage({ params }: Props) {
           {project.title}
           {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
           {page.subtitle && (
-            <span className="mt-2 block text-2xl font-semibold leading-[1.25] tracking-normal text-quiet-muted">{page.subtitle}</span>
+            <span className="mt-2 block text-xl font-semibold leading-[1.3] tracking-normal text-quiet-muted">{page.subtitle}</span>
           )}
         </h1>
         {/* The kind of work in ink, then when, muted, as in the lists */}
@@ -158,13 +158,13 @@ export default async function ProjectPage({ params }: Props) {
             {page.video ? <VideoFigure video={page.video} /> : page.youtube && (
               <figure>
                 <YouTubeVideo id={page.youtube.id} title={page.youtube.title} poster={page.youtube.poster} />
-                <figcaption className="mt-2 text-sm leading-[1.45] text-quiet-muted text-pretty">{page.youtube.caption}</figcaption>
+                <figcaption className="mt-2 text-base leading-[1.45] text-quiet-muted text-pretty">{page.youtube.caption}</figcaption>
               </figure>
             )}
           </div>
         ) : (
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-            <p className="max-w-[44ch] md:max-w-[52ch] text-xl md:text-2xl md:short:text-xl leading-[1.4] text-quiet-ink text-pretty">
+            <p className="max-w-[44ch] md:max-w-[52ch] text-xl leading-[1.45] text-quiet-ink text-pretty">
               {withItalics(page.summary)}{summaryLink}
             </p>
             {page.sample && (
@@ -204,7 +204,7 @@ export default async function ProjectPage({ params }: Props) {
                           style={{ objectPosition: "50% 28%" }}
                         />
                       </div>
-                      <figcaption className="mt-2 text-center text-sm leading-[1.45] text-quiet-muted text-balance">{page.teamPhoto.caption}</figcaption>
+                      <figcaption className="mt-2 text-center text-base leading-[1.45] text-quiet-muted text-balance">{page.teamPhoto.caption}</figcaption>
                     </figure>
                   )}
                 </dd>
@@ -274,7 +274,7 @@ export default async function ProjectPage({ params }: Props) {
         <ResultsAndChallenges
           outcomes={
             <section>
-              <h2 className={`mb-6 ${HEADING}`}>Outcomes</h2>
+              <h2 className={`mb-4 ${HEADING}`}>Outcomes</h2>
               <ul className="flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
                 {page.outcomes.map((outcome) => (
                   <li key={outcome} className="text-pretty">{withItalics(outcome)}</li>
@@ -293,7 +293,7 @@ export default async function ProjectPage({ params }: Props) {
                       className="block h-auto w-full"
                     />
                   </a>
-                  <figcaption className="mt-2 text-sm leading-[1.45] text-quiet-muted text-pretty">{page.outcomesImage.caption}</figcaption>
+                  <figcaption className="mt-2 text-base leading-[1.45] text-quiet-muted text-pretty">{page.outcomesImage.caption}</figcaption>
                 </figure>
               )}
             </section>
@@ -310,7 +310,7 @@ export default async function ProjectPage({ params }: Props) {
       {page.decisions && (
         <Band className={SECTION_GAP}>
           <section>
-            <h2 className={`mb-6 ${HEADING}`}>Writing decisions</h2>
+            <h2 className={`mb-4 ${HEADING}`}>Writing decisions</h2>
             <ul className="flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
               {page.decisions.map((decision) => (
                 <li key={decision} className="text-pretty">{withItalics(decision)}</li>
@@ -328,7 +328,7 @@ export default async function ProjectPage({ params }: Props) {
             {/* An empty heading leaves the overall one out, and the groups become the main headings:
                 a page of separate parts, such as stories and a research project */}
             {page.documentsHeading !== "" && (
-              <h2 className={`mb-6 ${HEADING}`}>{page.documentsHeading ?? (page.team ? "What we delivered" : "What I delivered")}</h2>
+              <h2 className={`mb-4 ${HEADING}`}>{page.documentsHeading ?? (page.team ? "What we delivered" : "What I delivered")}</h2>
             )}
             <div className={`flex flex-col ${page.documentsHeading === "" ? "gap-18" : "gap-12"}`}>
               {groups.map((group) => {
@@ -352,16 +352,16 @@ export default async function ProjectPage({ params }: Props) {
                 return (
                   <div key={group.name ?? ""}>
                     {group.name && (page.documentsHeading === "" ? (
-                      <h2 className={`mb-6 ${HEADING}`}>{group.name}</h2>
+                      <h2 className={`mb-4 ${HEADING}`}>{group.name}</h2>
                     ) : (
-                      <h3 className="mb-4 font-sans text-2xl font-semibold leading-[1.25] text-quiet-ink">{group.name}</h3>
+                      <h3 className="mb-4 font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">{group.name}</h3>
                     ))}
                     {video ? (
                       <div className="grid items-start gap-6 md:grid-cols-2 md:gap-x-8">
                         <div>{introText}{list}</div>
                         <figure>
                           <YouTubeVideo id={video.id} title={video.title} poster={video.poster} />
-                          <figcaption className="mt-2 text-sm leading-[1.45] text-quiet-muted text-pretty">{video.caption}</figcaption>
+                          <figcaption className="mt-2 text-base leading-[1.45] text-quiet-muted text-pretty">{video.caption}</figcaption>
                         </figure>
                       </div>
                     ) : (
@@ -392,7 +392,7 @@ function Neighbour({ project, label, alignEnd }: { project: Project, label: stri
   return (
     <Link href={`/portfolio/${project.path}`} className={`group flex flex-col gap-1 ${alignEnd ? "md:items-end md:text-right" : ""}`}>
       <span className="font-sans text-base leading-[1.3] text-quiet-muted">{label}</span>
-      <span className="max-w-[28ch] font-sans text-2xl font-semibold leading-[1.25] text-quiet-ink text-balance group-hover:text-quiet-link group-hover:underline underline-offset-4">
+      <span className="max-w-[28ch] font-sans text-xl font-semibold leading-[1.3] text-quiet-ink text-balance group-hover:text-quiet-link group-hover:underline underline-offset-4">
         {project.title}
       </span>
     </Link>
@@ -420,7 +420,7 @@ function VideoFigure({ video }: { video: NonNullable<ProjectPageData["video"]> }
         <source src={video.src} type="video/mp4" />
         {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
       </video>
-      <figcaption className="mt-2 text-sm leading-[1.45] text-quiet-muted text-pretty">{video.caption}</figcaption>
+      <figcaption className="mt-2 text-base leading-[1.45] text-quiet-muted text-pretty">{video.caption}</figcaption>
     </figure>
   );
 }

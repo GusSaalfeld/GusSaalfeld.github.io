@@ -148,9 +148,9 @@ function NetworkDiagram() {
 }
 
 // The diagrams' headings, the page's second level, sized like its other headings
-const TITLE = "font-sans text-[2rem] font-bold leading-[1.15] tracking-[-0.01em] text-quiet-ink";
+const TITLE = "font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink";
 // The key under each diagram, saying what its kinds of line mean
-const KEY = "mt-3 text-sm leading-[1.45] text-quiet-muted";
+const KEY = "mt-3 text-base leading-[1.45] text-quiet-muted";
 
 export default function HomeServerDiagrams() {
   return (

@@ -5,7 +5,7 @@ import Contact from "@/app/components/contact";
 import SlimeBanner from "@/app/components/slime-banner";
 import ScrollToTop from "@/app/components/scroll-to-top";
 import SlimeCanvas from "@/app/components/slime-canvas";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { RGB } from "@/app/lib/slime/SlimeSettings";
 
 // Archivo, heavy and wide, for the name and headings; Source Serif 4, a reading face, for everything else.
@@ -49,6 +49,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
+
+// The page reaches the bottom edge of the screen on phones, behind the swipe handle. Without this,
+// Chrome on Android can keep a solid bar of its own there. The page then has to keep its text clear of
+// a phone's camera cutout itself, which .page-sides does (globals.css)
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

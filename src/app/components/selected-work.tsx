@@ -17,7 +17,7 @@ type SelectedWorkProps = {
 export default function SelectedWork({ title, projects }: SelectedWorkProps) {
   return (
     <section>
-      <h2 className="mb-6 font-sans text-[2rem] font-bold leading-[1.15] tracking-[-0.01em] text-quiet-ink">
+      <h2 className="mb-4 font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">
         {title ?? "Selected works"}
       </h2>
       <ul className="flex flex-col divide-y divide-quiet-rule border-y border-quiet-rule">
@@ -35,11 +35,11 @@ export default function SelectedWork({ title, projects }: SelectedWorkProps) {
             >
               {/* The kind of writing, in ink, so a reader sees what each piece is first. Without one, it
                   still holds the first column from md up, but takes no line on phones */}
-              <span className={`col-span-2 pt-1.5 font-sans text-base font-normal leading-[1.3] text-quiet-ink md:col-span-1 ${project.genre ? "" : "hidden md:block"}`}>
+              <span className={`col-span-2 pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink md:col-span-1 ${project.genre ? "" : "hidden md:block"}`}>
                 {project.genre}
               </span>
               <span className="flex flex-col gap-1">
-                <h3 className="font-sans text-2xl font-semibold leading-[1.25] text-quiet-ink">
+                <h3 className="font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">
                   {live ? (
                     <Link
                       href={`/portfolio/${project.path}`}

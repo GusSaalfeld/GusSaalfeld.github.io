@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Band, { PAGE_TOP, SECTION_GAP } from "@/app/components/band";
+import Band, { END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import DownloadLink from "@/app/components/download-link";
 import ExperienceList from "@/app/components/experience-list";
 import { EducationList, ToolGroups, WorkList } from "@/app/data/experience";
@@ -18,7 +18,7 @@ export default function Experience() {
         </h1>
         {/* The lede, with the resume beside it from md up, lined up with its last line, and under it below */}
         <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-          <p className="max-w-[44ch] md:max-w-[52ch] text-xl md:text-2xl md:short:text-xl leading-[1.4] text-quiet-ink text-pretty">
+          <p className="max-w-[44ch] md:max-w-[52ch] text-xl leading-[1.45] text-quiet-ink text-pretty">
             I&rsquo;ve written documentation in almost every role I&rsquo;ve had, from software teams to the coffee shop.
           </p>
           <div className="flex shrink-0">
@@ -32,14 +32,15 @@ export default function Experience() {
       {/* Education next: the 2026 graduate course shows the move into writing is current. From lg up
           the tools sit beside it in a narrow column, so the page ends sooner; below lg they follow */}
       <Band className={SECTION_GAP}>
-        <div className="grid gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className={`grid gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_16rem] ${END_RULE}`}>
           <ExperienceList title="Education" roles={EducationList} />
           <section>
-            <h2 className="mb-6 font-sans text-[2rem] font-bold leading-[1.15] tracking-[-0.01em] text-quiet-ink">Tools</h2>
+            <h2 className="mb-4 font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">Tools</h2>
             {/* The tools, grouped: the words a recruiter checks a match against, after the work they
                 came from. Quiet, like the hobby captions: the group in the sans, the tools muted.
+                Under a rule, like the lists beside and above it.
                 Two across on tablets; one column beside Education, and on phones */}
-            <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1">
+            <dl className="grid gap-x-6 gap-y-4 border-t border-quiet-rule pt-5 sm:grid-cols-2 lg:grid-cols-1">
               {ToolGroups.map((group) => (
                 <div key={group.name}>
                   <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">{group.name}</dt>

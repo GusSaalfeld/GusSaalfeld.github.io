@@ -36,7 +36,7 @@ export default function NavBar({ children}: NavBarProps) {
   // Plain paper, ruled off below, its contents lined up with the page's column. Four one-word
   // links fit on a phone, so they're always in view: beside the name from md up, under it below
   return (
-    <div className="sticky top-0 z-50 px-6 md:px-12 bg-quiet-paper border-b border-quiet-rule font-sans text-quiet-ink">
+    <div className="sticky top-0 z-50 page-sides bg-quiet-paper border-b border-quiet-rule font-sans text-quiet-ink">
       {/* 72px tall from md up, 56px on short screens to leave room for the work */}
       <div className="column flex flex-col gap-y-2 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:py-6 md:short:py-4">
         {children && <div className="min-w-0 truncate">{children}</div>}
