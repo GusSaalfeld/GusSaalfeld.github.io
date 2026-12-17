@@ -1,6 +1,6 @@
 // Builds public/Augustus-Saalfeld-portfolio.pdf, the "Download portfolio (PDF)" file, from the
 // writing samples in public/samples/, so each sample is kept in one place. Runs before every build
-// (npm run build): a contents page, then each ready project's sample, in Selected work's order.
+// (npm run build): a contents page, then each ready project's sample, in Selected works' order.
 // A hidden project is left out.
 // To change a piece, replace its file in public/samples/; to add one, give its project a page with
 // a sample. Run it by hand with: npm run portfolio-pdf

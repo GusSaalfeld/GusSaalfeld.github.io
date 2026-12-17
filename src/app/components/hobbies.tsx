@@ -48,7 +48,7 @@ const HOBBIES: Hobby[] = [
 const LINK = "text-quiet-link underline decoration-1 underline-offset-4 hover:decoration-2";
 
 // A heading and a sentence, then three photos in a row, each with its name and a sentence under it,
-// set like the projects in Selected work (one column on phones), then links to where I log what I
+// set like the projects in Selected works (one column on phones), then links to where I log what I
 // watch, read, and find
 export default function Hobbies() {
   return (

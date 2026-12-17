@@ -4,14 +4,14 @@ import type { Role } from "@/app/types";
 type ExperienceListProps = {
   title: string,
   roles: Role[],
-  ruled?: boolean,   // a rule under the heading, like Selected work's
+  ruled?: boolean,   // a rule under the heading, like Selected works'
 };
 
 const LINK = "text-quiet-link underline decoration-1 underline-offset-4 hover:decoration-2";
 
 // Roles on a timeline like Education's: the years in their own column, then the role and where on
 // one line. Space alone separates the entries; Work (ruled) has a rule under its heading, like
-// Selected work's, and Education none. Every entry is set the same, the role at Selected work's title size, so
+// Selected works', and Education none. Every entry is set the same, the role at Selected works' title size, so
 // the entries read as equals; the ones with points simply run longer. On phones the years go above
 export default function ExperienceList({ title, roles, ruled }: ExperienceListProps) {
   return (
