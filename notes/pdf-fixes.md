@@ -1,11 +1,13 @@
 # Fixes to make in the writing-sample PDFs
 
 Errors found when adding these samples (2026-12-08). Fix them in the source documents, export again,
-replace the file in public/samples/, then run `python scripts/render-previews.py`.
+replace the file in public/samples/, then run `python scripts/render-pages.py` (the pages shown on each project page)
+and `python scripts/render-previews.py` (the Selected works thumbnails).
 
-## Is Anthropic communicating its research clearly?
+## What makes Anthropic’s research articles clear and information-rich?
 public/samples/anthropic-research-articles-key-feature-analysis.pdf
 
+- [ ] p.1: the title is still "Is Anthropic Communicating Its Research Clearly?". Change it to match the site: "What Makes Anthropic’s Research Articles Clear and Information-Rich?" (keep the subtitle, Key Feature Analysis...).
 - [ ] p.1: "7 different teams", but only 5 are listed.
 - [ ] p.7: "EurekaArticles" (twice) should be EurekAlert!.
 - [ ] p.8, student academic writing section: opens "We collected a corpus of scientific press releases" (should be student academic writing).
@@ -25,3 +27,8 @@ public/samples/balatro-ante-mechanic.pdf
 - [ ] p.1: "the small, medium, and boss blind": the game (and the table) calls it the Big Blind.
 - [ ] p.3: "avoid Jimbo … from taking" should be "stop Jimbo … from taking".
 - [ ] p.2: "(Table generated using Google AI)" may read poorly in a writing portfolio. The values match the game's white stake.
+
+## What happens when you type “youtube.com” into the web browser?
+public/samples/what-happens-when-you-type-youtube-com.pdf
+
+- [ ] p.2: "lets go through each step" should be "let's".

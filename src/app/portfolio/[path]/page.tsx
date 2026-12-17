@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Band, { PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import DownloadLink from "@/app/components/download-link";
+import PageRow from "@/app/components/page-row";
 import ResultsAndChallenges from "@/app/components/results-and-challenges";
 import YouTubeVideo from "@/app/components/youtube-video";
 import HomeServerDiagrams from "@/app/components/home-server-diagrams";
@@ -13,7 +14,7 @@ import type { Project, ProjectPage as ProjectPageData } from "@/app/types";
 
 // A project's own page, one for each project with a page in the data. Writing samples and other
 // work share the layout; a writing sample adds its purpose and audience. The writing itself comes
-// before anything said about it: previews of its first pages, and the whole piece to download.
+// before anything said about it: its pages in a row, and the whole piece to download.
 // Previous and Next, small at the top for skimmers and titled at the end for readers who finish,
 // step through every project page in Selected works' order, wrapping round at either end
 
@@ -49,11 +50,10 @@ export default async function ProjectPage({ params }: Props) {
   const next = count > 1 ? WITH_PAGES[(at + 1) % count] : undefined;
   const noun = "project";
 
-  // What it's for, who for, how long it is, what it's made with, and who made it: short facts to scan
+  // What it's for, who for, what it's made with, and who made it: short facts to scan
   const facts = [
     ["Purpose", page.purpose],
     ["Audience", page.audience],
-    ["Length", page.length],
     ["Built with", page.builtWith],
     ["My role", page.role],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
@@ -86,9 +86,9 @@ export default async function ProjectPage({ params }: Props) {
     </section>
   );
 
-  // A chart from the work, whole rather than cropped like the previews, so it can be read at a
+  // A chart from the work, large enough to read at a
   // glance. Narrower than the page and centred in it, so a tall chart stays within about a screen.
-  // Under the previews, or under the documents of the group it belongs to
+  // Under the pages, or under the documents of the group it belongs to
   const figure = page.figure && (
     <figure className="mx-auto mt-12 max-w-[36rem]">
       <a href={page.figure.href ?? page.figure.src} className="block border border-quiet-rule bg-white hover:border-quiet-link">
@@ -133,14 +133,15 @@ export default async function ProjectPage({ params }: Props) {
             <span className="mt-2 block text-xl font-semibold leading-[1.3] tracking-normal text-quiet-muted">{page.subtitle}</span>
           )}
         </h1>
-        {/* The kind of work in ink, then when, muted, as in the lists */}
+        {/* The category in ink, then when, muted. The detail stays in Selected works, where it helps
+            tell pieces apart: here the title and summary already say what this one is */}
         <p className="mt-3 font-sans text-base leading-[1.3]">
-          <span className="text-quiet-ink">{project.genre}</span>
+          <span className="text-quiet-ink">{project.category}</span>
           <span className="text-quiet-muted">, {page.date}</span>
         </p>
 
-        {/* What it is, with the whole piece beside it from md up, as on the other pages. A project
-            with a video shows it beside the summary instead, the quickest way in: the whole video,
+        {/* What it is, with the whole piece to download under it. A project
+            with a video shows it beside the summary, the quickest way in: the whole video,
             play button and all, stays in the first screen on laptops. Two equal columns with the
             facts' 32px gutter; on phones the video follows the summary */}
         {page.video || (page.youtube && !page.youtube.group) ? (
@@ -164,15 +165,13 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         ) : (
-          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+          // The writing to download straight under the summary, as on pages with a video, so the
+          // button is always where the eye goes next, on laptops and phones alike
+          <div className="mt-6 flex flex-col items-start gap-6">
             <p className="max-w-[44ch] md:max-w-[52ch] text-xl leading-[1.45] text-quiet-ink text-pretty">
               {withItalics(page.summary)}{summaryLink}
             </p>
-            {page.sample && (
-              <div className="flex shrink-0">
-                <DownloadLink primary href={page.sample.href}>{page.sample.label}</DownloadLink>
-              </div>
-            )}
+            {page.sample && <DownloadLink primary href={page.sample.href}>{page.sample.label}</DownloadLink>}
           </div>
         )}
 
@@ -181,7 +180,7 @@ export default async function ProjectPage({ params }: Props) {
             Without one, the facts go three across */}
         {(facts.length > 0 || page.services || page.team) && (
           <div className={`${page.video || (page.youtube && !page.youtube.group) ? "mt-12" : "mt-8"} ${page.teamPhoto ? "grid items-start gap-6 md:grid-cols-2 md:gap-x-8" : ""}`}>
-            <dl className={page.teamPhoto ? "flex flex-col gap-6" : "grid gap-x-8 gap-y-4 md:grid-cols-3"}>
+            <dl className={page.teamPhoto ? "flex flex-col gap-6" : `grid gap-x-8 gap-y-4 ${page.pages ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
               {facts.map(([name, text]) => (
                 <div key={name}>
                   <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">{name}</dt>
@@ -239,32 +238,10 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         )}
 
-        {/* The piece itself: the top of its first pages, margins trimmed, large enough to read,
-            each opening the whole piece at the page it shows. Side by side from sm up. A thin edge keeps the white pages
-            from melting into the paper */}
-        {page.previews && page.previews.length > 0 && (
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-            {page.previews.map((preview) => (
-              <li key={preview.src}>
-                <a
-                  href={page.sample ? `${page.sample.href}${preview.page ? `#page=${preview.page}` : ""}` : preview.src}
-                  className="block border border-quiet-rule bg-white hover:border-quiet-link"
-                >
-                  <Image
-                    src={preview.src}
-                    alt={preview.alt}
-                    width={1000}
-                    height={553}
-                    sizes="(min-width: 1024px) 452px, (min-width: 640px) 45vw, 100vw"
-                    className="block h-auto w-full"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* The piece itself, every page of it in a row */}
+        {page.pages && page.sample && <PageRow href={page.sample.href} count={page.pages} />}
 
-        {/* A chart with no group of its own goes under the previews */}
+        {/* A chart with no group of its own goes under the pages */}
         {page.figure && !page.figure.group && figure}
       </Band>
 
@@ -378,7 +355,7 @@ export default async function ProjectPage({ params }: Props) {
               {page.moreDocuments && (
                 <div>
                   <h3 className="mb-4 font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">More documents</h3>
-                  <ul className="gap-x-8 text-lg leading-[1.55] md:columns-2">
+                  <ul className="-mb-2 gap-x-8 text-lg leading-[1.55] md:columns-2">
                     {page.moreDocuments.map((doc) => (
                       <li key={doc.name} className="break-inside-avoid pb-2">
                         <a href={doc.href} className={`text-quiet-ink ${LINK}`}>{doc.name}</a>

@@ -15,22 +15,19 @@ export const ProjectList: Project[] = [
     {
         path: "anthropic-research-writing",
         ready: true,
-        title: "Is Anthropic communicating its research clearly?",
-        hoverDescription: "A recommendation report that uses key feature analysis to show how Anthropic’s research articles make science plain and accessible.",
+        title: "What makes Anthropic’s research articles clear and information-rich?",
+        hoverDescription: "A recommendation report that uses key feature analysis to show what makes Anthropic’s research articles clear and information-rich.",
         thumbnail: "/samples/anthropic-research/plot-thumb.png", // the lower right of the study’s chart (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/topics/anthropic-wordmark.png", // Anthropic’s wordmark, pale on near-black, from Wikipedia (public domain; Anthropic’s trademark)
-        genre: "Recommendation report",
+        category: "Research",
+        detail: "Recommendation report",
         // DRAFT: from the report itself. Check each line. The study's code and data are public on GitHub
         page: {
             kind: "writing",
             date: "2026",
-            purpose: "Find what makes Anthropic’s research articles plain and accessible, and recommend how its research teams can use that.",
+            purpose: "Find what makes Anthropic’s research articles clear and information-rich, and recommend how its research teams can use that.",
             audience: "Anthropic’s research teams, and the writers and editors who work with them.",
-            length: "25 pages",
-            previews: [
-                { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-1.png", page: 1, alt: "Page 1 of the report: its title and introduction" },
-                { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-2.png", page: 2, alt: "Page 2 of the report: the six themes it found, as a numbered list" },
-            ],
+            pages: 25,
             // The study's first chart, from its GitHub repo (analysis/1-core/figures/fig1_chapter_features.png)
             figure: {
                 src: "/samples/anthropic-research/chapter-features-chart.png",
@@ -68,7 +65,8 @@ export const ProjectList: Project[] = [
         hoverDescription: "A form and Tableau dashboards for Dietrich College’s DEI office, built with two teammates through stakeholder interviews and user testing, and still in use today.",
         thumbnail: "/samples/dei/previews/dashboard-thumb.png", // the Events per Goal chart from the overview dashboard (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/dei/previews/team-thumb.jpg", // the team photo, framed to keep all four faces above the cut (scripts/split-thumbs.py)
-        genre: "UX research and writing",
+        category: "UX writing",
+        detail: "Form and dashboards",
         // DRAFT: from the team's final report and handover. Check each line, especially what's said to be
         // mine. Documents are in public/samples/dei/, with participants' names and staff emails redacted
         page: {
@@ -77,7 +75,7 @@ export const ProjectList: Project[] = [
             summary: "For my capstone project, I helped the Dietrich DEI office improve how it gathered feedback on volunteer-led events. My team designed a form, spreadsheet, and Tableau dashboards to collect, store, and graph data on DEI events across Dietrich College.",
             audience: "The associate dean for DEI, and the department volunteers who run DEI events and report on them.",
             builtWith: "Google Forms, Google Sheets, Tableau",
-            role: "Documentation manager. I wrote many of our reports and the handover documentation, and helped design the form and revise it after each round of user testing. I also co-wrote the testing script and put the form on the office’s website.",
+            role: "Documentation manager. I wrote many of our reports and the handover documentation, and helped design the form and revise it after each round of user testing. I also co-wrote the testing script, co-led the user testing sessions, and put the form on the office’s website.",
             team: "Gloria Moon, project manager, and Neha Choudhari, client relationship manager. Together they also built the Tableau dashboards.",
             teamPhoto: {
                 src: "/samples/dei/team.jpg",
@@ -154,15 +152,15 @@ export const ProjectList: Project[] = [
         hoverDescription: "A training manual my café uses to train new baristas.",
         thumbnail: "/samples/previews/barista-training-manual-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/espresso-machine.jpg", // a barista at a La Marzocco machine, a stock photo whose license allows this use (confirmed by Augustus, 2026-12-17)
-        genre: "Training documentation",
+        category: "Documentation",
+        detail: "Training manual",
         // DRAFT: from the manual itself. Check each line, and replace the placeholder picture
         page: {
             kind: "writing",
             date: "2026",
             purpose: "Teach a new barista to make a latte, and with it how to use the espresso machine.",
             audience: "New baristas at La Prima’s Gates and Wean cafés on Carnegie Mellon’s campus.",
-            length: "7 pages",
-            previews: [{ src: "/samples/previews/barista-training-manual-1.png", page: 1, alt: "Page 1 of the manual" }, { src: "/samples/previews/barista-training-manual-2.png", page: 2, alt: "Page 2 of the manual" }],
+            pages: 7,
             summary: "A seven-page training manual that takes a new barista through one drink, a hot 16 oz double latte, from cup to counter.",
             outcomes: [
                 "The café uses the manual to train new baristas.",
@@ -193,15 +191,15 @@ export const ProjectList: Project[] = [
         hoverDescription: "A beginner’s guide to what goes on behind the scenes whenever you look up a website in your web browser.",
         thumbnail: "/samples/previews/what-happens-when-you-type-youtube-com-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/network-switch.jpg", // placeholder: “EthernetSwitch”, CC0, Wikimedia Commons
-        genre: "Science and tech explainer",
+        category: "Article",
+        detail: "Tech explained",
         // DRAFT: from the piece itself. Check each line, and replace the placeholder picture
         page: {
             kind: "writing",
             date: "2026",
             purpose: "Explain what a browser does to load a website, without the jargon that makes most explanations impenetrable.",
             audience: "Curious readers with no technical background who use the internet every day.",
-            length: "7 pages",
-            previews: [{ src: "/samples/previews/what-happens-when-you-type-youtube-com-1.png", page: 1, alt: "Page 1 of the explainer" }, { src: "/samples/previews/what-happens-when-you-type-youtube-com-2.png", page: 2, alt: "Page 2 of the explainer" }],
+            pages: 7,
             summary: "A seven-page explainer that walks a beginner through what happens between typing a web address and seeing the page.",
             challenges: [
                 {
@@ -227,15 +225,15 @@ export const ProjectList: Project[] = [
         hoverDescription: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a course to their own device.",
         thumbnail: "/samples/previews/canvas-export-form-thumb.png", // the export form mockup (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/topics/canvas-wordmark.png", // the word from Canvas’s logo, in white on its red, from Wikimedia Commons (public domain; Instructure’s trademark)
-        genre: "UX writing",
+        category: "UX writing",
+        detail: "New feature",
         page: {
             kind: "writing",
             date: "2026",
             summary: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a whole course to their own device or cloud storage.",
             purpose: "Propose a feature that lets students keep their course content, and write what it takes to launch it: the announcement and the interface text.",
             audience: "University students and alumni who use Canvas.",
-            length: "7 pages",
-            previews: [{ src: "/samples/previews/canvas-course-export-1.png", page: 6, alt: "The export course form mockup, with its checkboxes and destination choices" }, { src: "/samples/previews/canvas-course-export-2.png", page: 1, alt: "Page 1 of the project: its title and executive summary" }],
+            pages: 7,
             // Each part opens the PDF at its page
             documents: [
                 { name: "Research", description: "Personas, an empathy map, and an interview, turned into pain points and “how might we” statements, then a prototype tested with classmates.", href: "/samples/canvas-course-export.pdf#page=1" },
@@ -267,7 +265,8 @@ export const ProjectList: Project[] = [
         hoverDescription: "A home server on Proxmox that runs its own router, network storage, and the open-source apps used every day, in place of commercial services.",
         thumbnail: "/samples/home-server/thumb.png", // the top-left of the system diagram
         thumbnailTopic: "/samples/topics/dell-optiplex.jpg", // placeholder: “Dell Optiplex Tower” (an OptiPlex Micro), CC0, Wikimedia Commons
-        genre: "Self-hosting",
+        category: "Documentation",
+        detail: "Home server",
         // From the 2026-11 rebuild: the layout and numbers are real. Addresses, ports, and hostnames
         // stay off the page; so does the download VM and the unused WireGuard server
         page: {
@@ -307,15 +306,15 @@ export const ProjectList: Project[] = [
         hoverDescription: "A how-to guide that walks beginners through growing oyster mushrooms at home.",
         thumbnail: "/samples/previews/growing-oyster-mushrooms-at-home-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/oyster-mushrooms.jpg", // placeholder: “Pleurotus ostreatus” by Bernard Spragg, public domain, Wikimedia Commons
-        genre: "How-to guide",
+        category: "Article",
+        detail: "How-to",
         // DRAFT: from the guide itself. Check each line, and replace the placeholder picture
         page: {
             kind: "writing",
             date: "2026",
             purpose: "Show beginners that growing gourmet mushrooms at home is cheap and manageable, then walk them through it.",
             audience: "Beginners with no gardening or lab experience who want a cheap, low-effort project at home.",
-            length: "5 pages",
-            previews: [{ src: "/samples/previews/growing-oyster-mushrooms-at-home-1.png", page: 1, alt: "Page 1 of the guide" }, { src: "/samples/previews/growing-oyster-mushrooms-at-home-2.png", page: 2, alt: "Page 2 of the guide" }],
+            pages: 5,
             summary: "A five-page how-to guide to growing blue oyster mushrooms at home, from a syringe of spores to the first harvest.",
             challenges: [
                 {
@@ -341,18 +340,15 @@ export const ProjectList: Project[] = [
         hoverDescription: "A game mechanics explainer that teaches new *Balatro* players how antes work, so their runs last longer.",
         thumbnail: "/samples/previews/balatro-ante-mechanic-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/balatro/cover-thumb.jpg", // the game’s logo, from its cover art on Wikipedia
-        genre: "Game mechanics explainer",
+        category: "Article",
+        detail: "Game explained",
         // DRAFT: from the guide itself. Check each line, and the date
         page: {
             kind: "writing",
             date: "2026",
             purpose: "Explain *Balatro*’s ante mechanic, so new players plan for the later antes instead of losing to them.",
             audience: "New *Balatro* players still learning how a run works.",
-            length: "3 pages",
-            previews: [
-                { src: "/samples/previews/balatro-ante-mechanic-1.png", page: 1, alt: "Page 1 of the guide" },
-                { src: "/samples/previews/balatro-ante-mechanic-2.png", page: 2, alt: "The guide’s table of the score to beat in each blind of each ante" },
-            ],
+            pages: 3,
             summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
             decisions: [
                 "Define terms early: ante, blind, and stake.",
@@ -370,7 +366,7 @@ export const ProjectList: Project[] = [
         hoverDescription: "Two short stories, and a research project on writing fiction that turns computer science concepts into stories.",
         thumbnail: "/samples/previews/short-stories-thumb.png", // the top of the first story
         thumbnailTopic: "/samples/topics/amazing-stories-1926.jpg", // placeholder: Amazing Stories, April 1926, cover by Frank R. Paul, public domain
-        genre: "Creative writing",
+        category: "Creative writing",
         // Two things on one page, as creative writing is a side note here: two stories, and the research
         // grant, shown by its proposal and talk (the story written for it is lost). No outcomes or
         // challenges: on creative work they read as forced
@@ -386,10 +382,7 @@ export const ProjectList: Project[] = [
                 caption: "My research presentation at Carnegie Mellon’s Meeting of the Minds, 2022.",
                 group: "Research project",
             },
-            previews: [
-                { src: "/samples/previews/short-stories-1.png", page: 1, alt: "The opening of “Views From East 1st to Marble Hill”" },
-                { src: "/samples/previews/short-stories-2.png", page: 7, alt: "The opening of “Shower Thought”" },
-            ],
+            pages: 17,
             documentsHeading: "", // two parts, each its own section
             groupIntros: {
                 "Research project": "In 2021, Carnegie Mellon gave me a Summer Undergraduate Research Fellowship to write short stories that turn computer science concepts into fiction, in the style of Italo Calvino’s *Cosmicomics*. I presented what I found at Meeting of the Minds in 2022.",

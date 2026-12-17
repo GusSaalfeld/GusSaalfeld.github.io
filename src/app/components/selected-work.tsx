@@ -7,6 +7,8 @@ import type { Project } from "@/app/types";
 type SelectedWorkProps = {
   title?: string;
   projects: Project[],
+  byDetail?: boolean, // on a category's own page, where every row shares the category: the detail
+                      // alone leads, in ink. A row without one keeps the column empty on laptops
 };
 
 // The projects as a ledger, like a bibliography: the kind of writing in its own column first, then
@@ -15,7 +17,7 @@ type SelectedWorkProps = {
 // heading and between rows, like Experience's lists, shows where each row starts and ends; the page
 // draws the one after the last (END_RULE). A project whose page is ready is a link: on hover or
 // focus, the title turns slime green and underlines, and the picture's edge turns green with it. Until then the row is plain text
-export default function SelectedWork({ title, projects }: SelectedWorkProps) {
+export default function SelectedWork({ title, projects, byDetail }: SelectedWorkProps) {
   return (
     <section>
       <h2 className="mb-4 font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">
@@ -34,11 +36,18 @@ export default function SelectedWork({ title, projects }: SelectedWorkProps) {
                 live ? "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-quiet-link has-[a:focus-visible]:outline" : ""
               }`}
             >
-              {/* The kind of writing, in ink, so a reader sees what each piece is first. Without one, it
-                  still holds the first column from md up, but takes no line on phones */}
-              <span className={`col-span-2 pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink md:col-span-1 ${project.genre ? "" : "hidden md:block"}`}>
-                {project.genre}
-              </span>
+              {/* The category in ink, so a reader sees what each piece is first, and what kind within it
+                  muted on the line under. On phones both go on one line above the title */}
+              {byDetail ? (
+                <span className={`col-span-2 pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink md:col-span-1 ${project.detail ? "" : "hidden md:block"}`}>
+                  {project.detail}
+                </span>
+              ) : (
+                <span className="col-span-2 flex flex-wrap gap-x-2 pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink md:col-span-1 md:flex-col md:gap-y-1">
+                  <span>{project.category}</span>
+                  {project.detail && <span className="text-quiet-muted">{project.detail}</span>}
+                </span>
+              )}
               <span className="flex flex-col gap-1">
                 <h3 className="font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">
                   {live ? (

@@ -6,7 +6,10 @@ export type Project = {
   thumbnailTopic?: string, // a picture of what the work is about, such as a game's logo: the thumbnail is
                      // then split on the diagonal, the topic top left and the work bottom right, and the two
                      // halves pull apart when the row is hovered or focused
-  genre: string,     // the kind of writing, in sentence case: "Technical writing". Leads the left column
+  category: string,  // one of five: Article, Research, Documentation, UX writing, Creative writing. Leads the
+                     // left column, in ink. Rules for each: notes/style-guide.md
+  detail?: string,   // what kind of piece within it, sentence case, a word or two: "How-to", "Tech explained".
+                     // Muted, on the line under the category. One only, naming the thing made
   ready?: boolean,   // true to link to its page at /portfolio/<path>. Links appear once it has a page too
   hidden?: boolean,  // true to take it off the site entirely: out of Selected works, no page, no links to
                      // it, and out of the portfolio PDF. For work in progress, or to tailor the site to a job
@@ -14,7 +17,7 @@ export type Project = {
 };
 
 // A project's own page: back to the portfolio; the title and date; a one-sentence summary with the
-// piece to download; what it's for, who for, and its format; previews of the piece itself; three
+// piece to download; what it's for, who for, and its pages; three
 // outcomes; three problems and how I solved them; then the previous and next pages of its kind
 export type ProjectPage = {
   kind: "writing" | "other",  // a writing sample shows its purpose and audience; other work leaves them out
@@ -25,7 +28,6 @@ export type ProjectPage = {
                                             // study itself here". No full stop: one is added after the link
   purpose?: string,           // what the piece is for, one short sentence
   audience?: string,          // who it's written for, one short sentence
-  length?: string,            // how long it is: "7 pages"
   builtWith?: string,         // other work: the tools it's made with, "Proxmox, Docker"
   services?: { name: string, role: string }[], // other work that runs things: each app, and what it's for
   role?: string,              // team work: my part in it, "Documentation manager"
@@ -36,10 +38,10 @@ export type ProjectPage = {
   youtube?: { id: string, title: string, poster: string, caption: string, group?: string }, // or one on YouTube:
                                             // beside the summary, or with a group of documents when named
   diagrams?: "home-server",   // diagrams of how the work is built, drawn by their own component
-  previews?: { src: string, alt: string, page?: number }[], // pictures of the piece itself: pages, screens. Two,
-                                            // side by side. With a page, it opens the sample at that page
+  pages?: number,             // how many pages the sample has, to show them all in a row. Render them first:
+                                            // scripts/render-pages.py
   figure?: { src: string, width: number, height: number, alt: string, caption: string, href?: string, group?: string },
-                                            // a chart or diagram from the work, shown whole under the previews,
+                                            // a chart or diagram from the work, shown whole under the pages,
                                             // large enough to read. With a group, under that group's documents
                                             // instead. It opens href, or itself
   documentsHeading?: string,  // the heading over the documents, when "What I delivered" doesn't fit. Empty
