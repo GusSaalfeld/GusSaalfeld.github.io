@@ -18,7 +18,7 @@ export const ProjectList: Project[] = [
         title: "Is Anthropic communicating its research clearly?",
         hoverDescription: "A recommendation report that uses key feature analysis to show how Anthropic’s research articles make science plain and accessible.",
         thumbnail: "/samples/anthropic-research/plot-thumb.png", // the lower right of the study’s chart (scripts/split-thumbs.py)
-        thumbnailTopic: "/samples/topics/anthropic-logo.png", // Anthropic’s logo mark, pale on near-black, from Simple Icons (CC0; Anthropic’s trademark)
+        thumbnailTopic: "/samples/topics/anthropic-wordmark.png", // Anthropic’s wordmark, pale on near-black, from Wikipedia (public domain; Anthropic’s trademark)
         genre: "Recommendation report",
         // DRAFT: from the report itself. Check each line. The study's code and data are public on GitHub
         page: {
@@ -224,7 +224,7 @@ export const ProjectList: Project[] = [
         title: "Adding a new course export feature to Canvas",
         hoverDescription: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a course to their own device.",
         thumbnail: "/samples/previews/canvas-export-form-thumb.png", // the export form mockup (scripts/split-thumbs.py)
-        thumbnailTopic: "/samples/topics/canvas-logo.png", // the symbol from Canvas’s logo, in white on its red, from Wikimedia Commons (public domain; Instructure’s trademark)
+        thumbnailTopic: "/samples/topics/canvas-wordmark.png", // the word from Canvas’s logo, in white on its red, from Wikimedia Commons (public domain; Instructure’s trademark)
         genre: "UX writing",
         page: {
             kind: "writing",
