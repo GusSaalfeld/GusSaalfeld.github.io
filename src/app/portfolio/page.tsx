@@ -29,13 +29,12 @@ export default function Portfolio() {
       {/* 8px here plus the name's descender room (0.2em) keeps the lede about 24px below the name */}
       <Band className={`pt-2 ${SECTION_GAP}`}>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-          {/* Set in the reading face, as the first line of the writing. Room for two sentences,
-              about 30 to 45 words, at up to 52 characters beside the buttons. A step down the type
-              scale, to 20px, on phones and short screens, so the first project comes sooner */}
+          {/* Set in the reading face, as the first line of the writing. Room for
+              about 30 to 45 words, at up to 52 characters beside the buttons */}
           <p className="max-w-[44ch] md:max-w-[52ch] text-xl leading-[1.45] text-quiet-ink text-pretty">
-            As a programmer turned technical writer, I can simplify complex topics. I write
-            documentation that helps people use software, and articles that help research gain a wider
-            audience.
+            Programmer turned technical writer. I write articles that simplify complex topics and help
+            research find a wider audience. I also write documentation, UX microcopy, and training
+            manuals.
           </p>
           {/* The files go in public/ */}
           <div className="flex shrink-0 flex-wrap gap-3 md:flex-col">

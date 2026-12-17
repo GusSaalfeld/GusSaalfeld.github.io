@@ -33,7 +33,7 @@ const slimeSettings = {
 // favicon.ico) and the preview card (opengraph-image.png) are files beside this one, which Next
 // links in itself; metadataBase makes the card's address absolute, as link previews need
 const description =
-  "Programmer turned technical writer. I write documentation that helps people use software, and articles that help research gain a wider audience.";
+  "Programmer turned technical writer. I write articles that simplify complex topics and help research find a wider audience.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://augustus-saalfeld.com"),
