@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Band, { END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
+import Band, { END_GAP, END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import DownloadLink from "@/app/components/download-link";
 import ExperienceList from "@/app/components/experience-list";
 import { EducationList, ToolGroups, WorkList } from "@/app/data/experience";
@@ -31,7 +31,7 @@ export default function Experience() {
       </Band>
       {/* Education next: the 2026 graduate course shows the move into writing is current. From lg up
           the tools sit beside it in a narrow column, so the page ends sooner; below lg they follow */}
-      <Band className={SECTION_GAP}>
+      <Band className={END_GAP}>
         <div className={`grid gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_16rem] ${END_RULE}`}>
           <ExperienceList title="Education" roles={EducationList} />
           <section>

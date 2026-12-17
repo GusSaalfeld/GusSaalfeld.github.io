@@ -12,15 +12,16 @@ type SelectedWorkProps = {
 // The projects as a ledger, like a bibliography: the kind of writing in its own column first, then
 // the title and one sentence on what it is, who it was for and what it achieved, then a small
 // picture at the right edge. On phones the kind of writing goes above the title. A rule under the
-// heading and between rows, like Experience's lists, shows where each row starts and ends. A project whose page is ready is a link: on hover or focus, the title turns slime green
-// and underlines, and the picture's edge turns green with it. Until then the row is plain text
+// heading and between rows, like Experience's lists, shows where each row starts and ends; the page
+// draws the one after the last (END_RULE). A project whose page is ready is a link: on hover or
+// focus, the title turns slime green and underlines, and the picture's edge turns green with it. Until then the row is plain text
 export default function SelectedWork({ title, projects }: SelectedWorkProps) {
   return (
     <section>
       <h2 className="mb-4 font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">
         {title ?? "Selected works"}
       </h2>
-      <ul className="flex flex-col divide-y divide-quiet-rule border-y border-quiet-rule">
+      <ul className="flex flex-col divide-y divide-quiet-rule border-t border-quiet-rule">
         {projects.map((project) => {
           const live = hasLivePage(project);
           return (
@@ -29,7 +30,7 @@ export default function SelectedWork({ title, projects }: SelectedWorkProps) {
             // every word (Inclusive Components, Cards). The focus ring is drawn round the whole row
             <li
               key={project.path}
-              className={`group relative grid grid-cols-[minmax(0,1fr)_5.5rem] items-start gap-x-6 gap-y-1 py-5 md:grid-cols-[9rem_minmax(0,1fr)_7rem] ${
+              className={`group relative grid grid-cols-[minmax(0,1fr)_5.5rem] items-start gap-x-6 gap-y-1 py-5 last:pb-0 md:grid-cols-[9rem_minmax(0,1fr)_7rem] ${
                 live ? "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-quiet-link has-[a:focus-visible]:outline" : ""
               }`}
             >

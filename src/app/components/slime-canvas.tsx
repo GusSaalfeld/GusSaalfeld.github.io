@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { SlimeSim } from "@/app/lib/slime/SlimeSim";
 import { defaultSettings, type SlimeSettings } from "@/app/lib/slime/SlimeSettings";
 import { FOCUS_EVENT, type FocusDetail } from "@/app/lib/slime/Dish";
@@ -9,13 +10,53 @@ import { FOCUS_EVENT, type FocusDetail } from "@/app/lib/slime/Dish";
 // settings is optional. Anything you leave out uses the defaults in SlimeSettings.ts.
 // Changing it while mounted updates the running simulation.
 export default function SlimeCanvas({ settings }: { settings?: Partial<SlimeSettings> }) {
+  const clipRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
+  const showingRef = useRef(true); // whether any of the slime's windows is on screen
+  const pathname = usePathname();
   const simRef = useRef<SlimeSim | null>(null);
 
   // Always holds the latest settings, so the effect below can read them without re-running.
   const settingsRef = useRef<Partial<SlimeSettings> | undefined>(settings);
   // Compare by content, because an inline object is new on every render.
   const settingsKey = JSON.stringify(settings ?? {});
+
+  // Cut the slime off outside its windows (data-slime-window: the two banners and the name), so there's
+  // none behind the rest of the page to flash through when a busy computer draws the page late. The
+  // clip is in page coordinates, so it scrolls with the page without waiting for this code, and
+  // only changes when the other end of the page comes near. If that's late, the banner is
+  // plain paper for a moment. It uses the old clip property because that cuts off a fixed
+  // element with a plain rectangle; clip-path would need a mask drawn, which could itself be late
+  useEffect(() => {
+    const clip = clipRef.current!;
+    const update = () => {
+      const boxes = [...document.querySelectorAll("[data-slime-window]")].map((el) => el.getBoundingClientRect());
+      if (boxes.length < 2) return;
+      const last = boxes.pop()!;
+      const top = boxes[0].top;
+      const bottom = Math.max(...boxes.map((box) => box.bottom));
+      const firstShows = bottom > 0;
+      const lastShows = last.top < window.innerHeight;
+      showingRef.current = firstShows || lastShows;
+      const nearLast = last.top < window.innerHeight * 2 && !firstShows;
+      // On a page short enough to show both ends at once, everything between them too
+      const from = nearLast ? last.top : top;
+      const to = nearLast || (firstShows && lastShows) ? last.bottom + 200 : bottom; // past the end, for phones' address bars
+      const origin = clip.getBoundingClientRect().top;
+      const rect = `rect(${Math.round(from - origin)}px, 100vw, ${Math.round(to - origin)}px, 0px)`;
+      if (clip.style.clip !== rect) clip.style.clip = rect;
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
 
   // Refs are written in an effect, not during render. This one is declared first,
   // so it runs before the effects below read the ref.
@@ -99,6 +140,11 @@ export default function SlimeCanvas({ settings }: { settings?: Partial<SlimeSett
       const root = document.documentElement.dataset; // data-slime says when it's paused, for testing
       const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
+        // Nothing to see in the middle of a page, so leave the computer free for scrolling
+        if (!showingRef.current) {
+          countFrom = 0;
+          return;
+        }
         if (sim.ready()) {
           sim.frame(now);
           frames++;
@@ -179,5 +225,9 @@ export default function SlimeCanvas({ settings }: { settings?: Partial<SlimeSett
   const [r, g, b] = (settings?.backgroundColour ?? defaultSettings.backgroundColour).map((c) => Math.round(c * 255));
   // As tall as the screen gets (lvh): on phones the browser's address bar slides in and out as the
   // page scrolls, and sizing to the largest height means that never counts as a resize
-  return <div ref={hostRef} aria-hidden className="fixed inset-x-0 top-0 h-lvh -z-10" style={{ background: `rgb(${r} ${g} ${b})` }} />;
+  return (
+    <div ref={clipRef} aria-hidden className="absolute inset-x-0 top-0 -z-10">
+      <div ref={hostRef} className="fixed inset-x-0 top-0 h-lvh" style={{ background: `rgb(${r} ${g} ${b})` }} />
+    </div>
+  );
 }

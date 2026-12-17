@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Band, { END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
+import Band, { END_GAP, END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import Card from "@/app/components/card";
 import Hobbies from "@/app/components/hobbies";
 
@@ -45,7 +45,7 @@ export default function About() {
           </figure>
         </Card>
       </Band>
-      <Band className={SECTION_GAP}>
+      <Band className={END_GAP}>
         <div className={END_RULE}>
           <Hobbies />
         </div>

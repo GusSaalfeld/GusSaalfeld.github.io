@@ -1,4 +1,4 @@
-import Band, { PAGE_TOP, SECTION_GAP } from "@/app/components/band";
+import Band, { END_GAP, END_RULE, PAGE_TOP, SECTION_GAP } from "@/app/components/band";
 import DownloadLink from "@/app/components/download-link";
 import SelectedWork from "@/app/components/selected-work";
 import { VisibleProjects } from "@/app/data/projects";
@@ -16,7 +16,7 @@ export default function Portfolio() {
       {/* The name shows the slime through its letters (.slime-letters), tinted deep sage by
           an exact copy laid over it (.slime-tint). The heading is its own full-width paper strip,
           so its letters reach the slime behind the page */}
-      <div className="relative">
+      <div data-slime-window className="relative">
         <h1 className={`slime-letters ${NAME}`}>
           <span className="column block">Augustus Saalfeld</span>
         </h1>
@@ -34,7 +34,7 @@ export default function Portfolio() {
               scale, to 20px, on phones and short screens, so the first project comes sooner */}
           <p className="max-w-[44ch] md:max-w-[52ch] text-xl leading-[1.45] text-quiet-ink text-pretty">
             As a programmer turned technical writer, I can simplify complex topics. I write
-            documentation that helps people use software, and articles that help research reach a wider
+            documentation that helps people use software, and articles that help research gain a wider
             audience.
           </p>
           {/* The files go in public/ */}
@@ -44,8 +44,10 @@ export default function Portfolio() {
           </div>
         </div>
       </Band>
-      <Band className={SECTION_GAP}>
-        <SelectedWork projects={VisibleProjects} />
+      <Band className={END_GAP}>
+        <div className={END_RULE}>
+          <SelectedWork projects={VisibleProjects} />
+        </div>
       </Band>
     </>
   );

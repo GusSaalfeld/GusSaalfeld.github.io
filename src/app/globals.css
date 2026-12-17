@@ -86,24 +86,6 @@ body {
   margin-inline: auto;
 }
 
-/* Paper that never lets the slime through by accident (Band). When the page is scrolled faster than
-   the browser can draw it, such as just after coming back to the tab, the parts not drawn yet are
-   see-through, and the slime behind the page flashes across the window. So the band and a plain
-   sheet of paper under it each get a layer of their own: a single flat colour needs no drawing, so
-   the sheet is always there, and the text arrives on it a moment later */
-.paper-backed {
-  position: relative;
-  will-change: transform;
-}
-.paper-backed::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--quiet-paper);
-  will-change: transform;
-}
-
 /* Text the slime shows through. The box is paper and the letters are black; lighten keeps
    whichever is lighter of this and what's behind it. The slime is darker than the paper, so the box
    stays paper while the black letters give way to the slime. Nothing between this and the slime
