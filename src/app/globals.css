@@ -42,11 +42,17 @@ body {
 
 /* No bounce past the top or bottom on laptops. A touchpad's elastic overscroll pulls the page down
    while the slime, fixed behind it, stays put, so the slime shows above the navbar for a moment.
-   Touchscreens keep it: there the bounce is also pull-to-refresh */
+   Touchscreens keep it at the top, where it's also pull-to-refresh */
 @media (hover: hover) and (pointer: fine) {
   html {
     overscroll-behavior-y: none;
   }
+}
+
+/* Away from the top (EndStop), no stretch on touchscreens either. Android stretches a page pulled past
+   its end, and on a Pixel the Contact text stayed out of place after letting go */
+html[data-scrolled] {
+  overscroll-behavior-y: none;
 }
 
 /* In-page links (the navbar's Contact) glide to their target, unless motion is turned down */

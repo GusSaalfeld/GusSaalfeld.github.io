@@ -4,6 +4,7 @@ import Header from "@/app/components/header";
 import Contact from "@/app/components/contact";
 import SlimeBanner from "@/app/components/slime-banner";
 import ScrollToTop from "@/app/components/scroll-to-top";
+import EndStop from "@/app/components/end-stop";
 import SlimeCanvas from "@/app/components/slime-canvas";
 import type { Metadata, Viewport } from "next";
 import type { RGB } from "@/app/lib/slime/SlimeSettings";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* At least a screen tall, so a page's last element can grow to the bottom of the screen */}
       <body className="flex min-h-svh flex-col">
         <ScrollToTop />
+        <EndStop />
         <SlimeCanvas settings={slimeSettings} />
         {/* For keyboard users: the first stop on every page, hidden until it has focus, so a Tab
             then Enter skips the navigation: the page scrolls to sit just under the navbar, and the
