@@ -134,10 +134,11 @@ body:has([data-no-contact]) #contact {
   outline: none;
 }
 
-/* The skip link's target. It takes focus only so the next Tab starts inside the page, so it gets no
-   ring: a ring round the whole page reads as a glitch. (Here rather than as a utility class, which
+/* The targets of the skip link and the navbar's Contact. They take focus only so the next Tab starts
+   there, so they get no ring: a ring round the whole page reads as a glitch. (Here rather than as a utility class, which
    the rule above, outside Tailwind's layers, would override) */
-main:focus {
+main:focus,
+#contact:focus {
   outline: none;
 }
 

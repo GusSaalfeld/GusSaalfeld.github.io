@@ -49,11 +49,11 @@ export default async function ProjectPage({ params }: Props) {
   const next = count > 1 ? WITH_PAGES[(at + 1) % count] : undefined;
   const noun = "project";
 
-  // What it's for, who for, its form, what it's made with, and who made it: short facts to scan
+  // What it's for, who for, how long it is, what it's made with, and who made it: short facts to scan
   const facts = [
     ["Purpose", page.purpose],
     ["Audience", page.audience],
-    ["Format", page.format],
+    ["Length", page.length],
     ["Built with", page.builtWith],
     ["My role", page.role],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
@@ -125,7 +125,8 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </nav>
 
-        <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
+        {/* A step smaller on the narrowest phones, where a long word such as "communicating" ran off the side */}
+        <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] max-[350px]:text-4xl font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
           {project.title}
           {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
           {page.subtitle && (
@@ -175,59 +176,59 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         )}
 
+        {/* With a photo of the team, the facts stack in the left column and the photo takes the right, the
+            same two columns as the summary and video above, so its edges line up with the video's.
+            Without one, the facts go three across */}
         {(facts.length > 0 || page.services || page.team) && (
-          <dl className={`${page.video || (page.youtube && !page.youtube.group) ? "mt-12" : "mt-8"} grid gap-x-8 gap-y-4 md:grid-cols-3`}>
-            {facts.map(([name, text]) => (
-              <div key={name}>
-                <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">{name}</dt>
-                <dd className="mt-1 text-base leading-[1.55] text-quiet-ink text-pretty">{withItalics(text)}</dd>
-              </div>
-            ))}
-            {/* Who else made it, with a photo of the team when there is one. The photo takes the next
-                column exactly, in an inner grid that repeats the outer one's columns and gap, so its
-                edges line up with the facts above. Landscape, framed on the faces, so it stays close
-                to the text's height. Graded like the About photos */}
-            {page.team && (
-              <div className={page.teamPhoto ? "md:col-span-2" : undefined}>
-                <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">Team</dt>
-                <dd className="mt-1 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                  <p className="text-base leading-[1.55] text-quiet-ink text-pretty">{withItalics(page.team)}</p>
-                  {page.teamPhoto && (
-                    <figure className="max-w-sm sm:max-w-none">
-                      <div className="photo-grade relative aspect-[4/3] overflow-hidden bg-quiet-rule">
-                        <Image
-                          src={page.teamPhoto.src}
-                          alt={page.teamPhoto.alt}
-                          fill
-                          sizes="(min-width: 768px) 290px, (min-width: 640px) 45vw, 384px"
-                          className="object-cover"
-                          style={{ objectPosition: "50% 28%" }}
-                        />
-                      </div>
-                      <figcaption className="mt-2 text-center text-base leading-[1.45] text-quiet-muted text-balance">{page.teamPhoto.caption}</figcaption>
-                    </figure>
-                  )}
-                </dd>
-              </div>
+          <div className={`${page.video || (page.youtube && !page.youtube.group) ? "mt-12" : "mt-8"} ${page.teamPhoto ? "grid items-start gap-6 md:grid-cols-2 md:gap-x-8" : ""}`}>
+            <dl className={page.teamPhoto ? "flex flex-col gap-6" : "grid gap-x-8 gap-y-4 md:grid-cols-3"}>
+              {facts.map(([name, text]) => (
+                <div key={name}>
+                  <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">{name}</dt>
+                  <dd className="mt-1 text-base leading-[1.55] text-quiet-ink text-pretty">{withItalics(text)}</dd>
+                </div>
+              ))}
+              {page.team && (
+                <div>
+                  <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">Team</dt>
+                  <dd className="mt-1 text-base leading-[1.55] text-quiet-ink text-pretty">{withItalics(page.team)}</dd>
+                </div>
+              )}
+              {/* What it runs, one app a line, the app in ink and what it's for muted. Two of the
+                  three columns, in two columns of its own from sm up */}
+              {page.services && (
+                <div className="md:col-span-2">
+                  <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">Services</dt>
+                  <dd className="mt-1">
+                    <ul className="grid gap-x-8 text-base leading-[1.55] sm:grid-cols-2">
+                      {page.services.map((service) => (
+                        <li key={service.name}>
+                          <span className="text-quiet-ink">{service.name}</span>
+                          <span className="text-quiet-muted">, {service.role}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            {/* Landscape, framed on the faces. Graded like the About photos */}
+            {page.teamPhoto && (
+              <figure>
+                <div className="photo-grade relative aspect-[4/3] overflow-hidden bg-quiet-rule">
+                  <Image
+                    src={page.teamPhoto.src}
+                    alt={page.teamPhoto.alt}
+                    fill
+                    sizes="(min-width: 1024px) 448px, (min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: "50% 28%" }}
+                  />
+                </div>
+                <figcaption className="mt-2 text-base leading-[1.45] text-quiet-muted text-pretty">{page.teamPhoto.caption}</figcaption>
+              </figure>
             )}
-            {/* What it runs, one app a line, the app in ink and what it's for muted. Two of the
-                three columns, in two columns of its own from sm up */}
-            {page.services && (
-              <div className="md:col-span-2">
-                <dt className="font-sans text-base font-semibold leading-[1.3] text-quiet-ink">Services</dt>
-                <dd className="mt-1">
-                  <ul className="grid gap-x-8 text-base leading-[1.55] sm:grid-cols-2">
-                    {page.services.map((service) => (
-                      <li key={service.name}>
-                        <span className="text-quiet-ink">{service.name}</span>
-                        <span className="text-quiet-muted">, {service.role}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            )}
-          </dl>
+          </div>
         )}
 
         {/* How the work is built, for work best shown as diagrams: straight after the facts, so the
@@ -267,9 +268,8 @@ export default async function ProjectPage({ params }: Props) {
         {page.figure && !page.figure.group && figure}
       </Band>
 
-      {/* The results, then the decisions behind them, side by side on wide screens; a page with no
-          results shows the decisions alone.
-          Before the documents: the results are what a skimmer most needs, so they come first */}
+      {/* The problems and what I did about them, then the results, side by side on wide screens; a page
+          with no results shows the problems alone. Before the documents: a skimmer needs these more */}
       {challenges && (page.outcomes ? (
         <ResultsAndChallenges
           outcomes={
@@ -336,11 +336,15 @@ export default async function ProjectPage({ params }: Props) {
                 // take the left column and the video the right, as the summary and video do up top
                 const intro = group.name ? page.groupIntros?.[group.name] : undefined;
                 const video = page.youtube?.group && page.youtube.group === group.name ? page.youtube : undefined;
-                const list = group.documents.length > 0 && (
+                const list = group.documents.length > 0 && (group.documents.some((doc) => doc.length) ? (
+                  <ul className="divide-y divide-quiet-rule border-t border-quiet-rule">
+                    {group.documents.map((doc) => <DocumentRow key={doc.name} doc={doc} />)}
+                  </ul>
+                ) : (
                   <ul className={`grid gap-x-8 gap-y-6 ${video ? "" : "max-w-[62rem] md:grid-cols-2"}`}>
                     {group.documents.map((doc) => <DocumentItem key={doc.name} doc={doc} />)}
                   </ul>
-                );
+                ));
                 // Paragraphs split at blank lines; links written [like this](href)
                 const introText = intro && (
                   <div className={`flex max-w-[62ch] flex-col gap-4 ${list ? "mb-6" : ""}`}>
@@ -370,6 +374,20 @@ export default async function ProjectPage({ params }: Props) {
                   </div>
                 );
               })}
+              {/* The rest, by name alone, read down one column and then the next */}
+              {page.moreDocuments && (
+                <div>
+                  <h3 className="mb-4 font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">More documents</h3>
+                  <ul className="gap-x-8 text-lg leading-[1.55] md:columns-2">
+                    {page.moreDocuments.map((doc) => (
+                      <li key={doc.name} className="break-inside-avoid pb-2">
+                        <a href={doc.href} className={`text-quiet-ink ${LINK}`}>{doc.name}</a>
+                        <span className="text-quiet-muted">, {doc.length}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </section>
         </Band>
@@ -425,13 +443,25 @@ function VideoFigure({ video }: { video: NonNullable<ProjectPageData["video"]> }
   );
 }
 
+// A document as a row in a ruled list
+function DocumentRow({ doc }: { doc: NonNullable<ProjectPageData["documents"]>[number] }) {
+  return (
+    <li className="py-4 last:pb-0"><DocumentText doc={doc} /></li>
+  );
+}
+
+function DocumentItem({ doc }: { doc: NonNullable<ProjectPageData["documents"]>[number] }) {
+  return <li><DocumentText doc={doc} /></li>;
+}
+
 // One document: its name, linked to its file, and what it is beneath. One made of several files links
 // each by its label, in a row
-function DocumentItem({ doc }: { doc: NonNullable<ProjectPageData["documents"]>[number] }) {
+function DocumentText({ doc }: { doc: NonNullable<ProjectPageData["documents"]>[number] }) {
   return (
-    <li>
+    <div>
       <p className="font-sans text-lg font-semibold leading-[1.35] text-quiet-ink">
         {doc.href ? <a href={doc.href} className={LINK}>{withItalics(doc.name)}</a> : withItalics(doc.name)}
+        {doc.length && <span className="text-base font-normal text-quiet-muted">, {doc.length}</span>}
       </p>
       <p className="mt-1 text-base leading-[1.55] text-quiet-muted text-pretty">{withItalics(doc.description)}</p>
       {doc.links && (
@@ -441,6 +471,6 @@ function DocumentItem({ doc }: { doc: NonNullable<ProjectPageData["documents"]>[
           ))}
         </ul>
       )}
-    </li>
+    </div>
   );
 }

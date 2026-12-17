@@ -25,7 +25,7 @@ export type ProjectPage = {
                                             // study itself here". No full stop: one is added after the link
   purpose?: string,           // what the piece is for, one short sentence
   audience?: string,          // who it's written for, one short sentence
-  format?: string,            // its form and length: "7 pages, PDF"
+  length?: string,            // how long it is: "7 pages"
   builtWith?: string,         // other work: the tools it's made with, "Proxmox, Docker"
   services?: { name: string, role: string }[], // other work that runs things: each app, and what it's for
   role?: string,              // team work: my part in it, "Documentation manager"
@@ -47,11 +47,14 @@ export type ProjectPage = {
   groupIntros?: Record<string, string>, // a few sentences opening a group of documents, by its name. Blank
                                         // lines split paragraphs; [label](href) makes a link. A group
                                         // named here without documents shows its text alone, after the others
-  documents?: { name: string, description: string, href?: string, group?: string, links?: { label: string, href: string }[] }[],
+  documents?: { name: string, description: string, href?: string, length?: string, group?: string, links?: { label: string, href: string }[] }[],
                                             // what the project produced, each with a line on what it is. One
                                             // with an href links to its file; one made of several files links
                                             // each by its label instead. Documents with a group are listed
-                                            // under its name
+                                            // under its name. Lengths ("14 pages") set the list in one
+                                            // column, ruled like Selected works, with each length after the name
+  moreDocuments?: { name: string, href: string, length: string }[], // the rest, when there are too many to
+                                            // describe: a plain list of names and lengths under the documents
   outcomes?: string[],        // three results, each one sentence: what changed, for whom. Creative work
                                             // can leave these and the challenges out
   outcomesImage?: { src: string, width: number, height: number, alt: string, caption: string, href?: string },

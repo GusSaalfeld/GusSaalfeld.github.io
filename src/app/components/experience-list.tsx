@@ -4,26 +4,27 @@ import type { Role } from "@/app/types";
 type ExperienceListProps = {
   title: string,
   roles: Role[],
-  ruled?: boolean,   // a rule between entries and after the last, like Selected works'
+  ruled?: boolean,   // a rule between entries, like Selected works'
 };
 
 const LINK = "text-quiet-link underline decoration-1 underline-offset-4 hover:decoration-2";
 
 // Roles on a timeline: the years in their own column, then the role and where. A rule sits under the
-// heading. Work (ruled) has one between entries too, spaced like Selected works'; in Education, space
-// alone separates them. Every entry is set the same, the role at Selected works' title size, so the
-// entries read as equals; the ones with points simply run longer. On phones the years go above
+// heading. Work (ruled) has one between entries too, spaced like Selected works', but none after the
+// last: the space before Education ends the list. In Education, space alone separates them. Every
+// entry is set the same, the role at Selected works' title size, so the entries read as equals; the
+// ones with points simply run longer. On phones the years go above
 export default function ExperienceList({ title, roles, ruled }: ExperienceListProps) {
   return (
     <section>
       <h2 className="mb-4 font-sans text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-quiet-ink">
         {title}
       </h2>
-      <ul className={`flex flex-col border-quiet-rule ${ruled ? "divide-y divide-quiet-rule border-y" : "gap-6 border-t pt-5"}`}>
+      <ul className={`flex flex-col border-quiet-rule ${ruled ? "divide-y divide-quiet-rule border-t" : "gap-6 border-t pt-5"}`}>
         {roles.map((role) => {
           const points = role.points ?? [];
           return (
-            <li key={role.title + role.organization} className={`grid gap-x-6 gap-y-1 md:grid-cols-[9rem_minmax(0,1fr)] ${ruled ? "py-5" : ""}`}>
+            <li key={role.title + role.organization} className={`grid gap-x-6 gap-y-1 md:grid-cols-[9rem_minmax(0,1fr)] ${ruled ? "py-5 last:pb-0" : ""}`}>
               {/* The years, in ink but regular weight, so they read as labels beside the bolder titles,
                   lined up with the first line of the role beside them */}
               <span className="pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink">

@@ -25,12 +25,20 @@ function isCurrent(href: string, pathname: string) {
 export default function NavBar({ children}: NavBarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  // Contact jumps to the sign-off at the bottom of the page; on a page that leaves it off (the 404
-  // page), it goes to the portfolio's instead
+  // Contact glides to the sign-off at the bottom of the page; on a page that leaves it off (the 404
+  // page), it goes to the portfolio's instead. It scrolls there itself rather than leaving it to
+  // Next, which, on a second tap, saves the jump and makes it on the next page opened.
+  // Focus goes along, so the next Tab reaches the address
   const toContact = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!document.querySelector("[data-no-contact]")) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // opening it in a new tab or window
     e.preventDefault();
-    router.push("/#contact");
+    if (document.querySelector("[data-no-contact]")) {
+      router.push("/#contact");
+      return;
+    }
+    const contact = document.getElementById("contact");
+    contact?.focus({ preventScroll: true });
+    contact?.scrollIntoView();
   };
 
   // Plain paper, ruled off below, its contents lined up with the page's column. Four one-word

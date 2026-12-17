@@ -165,7 +165,7 @@ export default function HomeServerDiagrams() {
       </figure>
       <figure>
         <figcaption className="mb-6">
-          <h2 className={TITLE}>How traffic reaches it</h2>
+          <h2 className={TITLE}>How traffic reaches the home server</h2>
           <p className={`mt-2 max-w-[60ch] ${DETAIL}`}>From the internet down to the server&apos;s three networks, and the one way in from outside.</p>
         </figcaption>
         <NetworkDiagram />

@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     // scroll-mt keeps the heading clear of the sticky navbar when the Contact link jumps here, even
     // when the navbar takes two rows on the narrowest phones
-    <section id="contact" className="scroll-mt-32">
+    <section id="contact" tabIndex={-1} className="scroll-mt-32">
       {/* A sign-off: the heading the size of the pages' own section headings, the sentence at
           body size, then the address and its button directly beneath it, so the address reads as the
           answer to "Email is the best way to reach me". 24px to the closing slime below */}

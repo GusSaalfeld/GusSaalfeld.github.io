@@ -10,7 +10,12 @@ export default function ScrollToTop() {
   const pathname = usePathname();
   useLayoutEffect(() => {
     if (window.location.hash) return; // a link to a place on the new page: let it go there
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    toTop();
+    // Again once the page has been drawn: a glide to Contact still under way on the last page can
+    // carry over and leave this one a little way down
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(toTop); });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
   return null;
 }

@@ -26,7 +26,7 @@ export const ProjectList: Project[] = [
             date: "2026",
             purpose: "Find what makes Anthropic’s research articles plain and accessible, and recommend how its research teams can use that.",
             audience: "Anthropic’s research teams, and the writers and editors who work with them.",
-            format: "25 pages, PDF",
+            length: "25 pages",
             previews: [
                 { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-1.png", page: 1, alt: "Page 1 of the report: its title and introduction" },
                 { src: "/samples/previews/anthropic-research-articles-key-feature-analysis-2.png", page: 2, alt: "Page 2 of the report: the six themes it found, as a numbered list" },
@@ -100,12 +100,11 @@ export const ProjectList: Project[] = [
                 href: "/samples/dei/website-integration.png",
             },
             documents: [
-                { group: "Handed over to the office", name: "Executive summary", href: "/samples/dei/executive-summary.pdf", description: "The project on two pages. PDF." },
-                { group: "Handed over to the office", name: "Final report", href: "/samples/dei/final-report.pdf", description: "What the office needed, what we built, and what we recommend next, with our sketches, flowchart, and dashboards. 14 pages, PDF." },
-                { group: "Handed over to the office", name: "Handover guide", href: "/samples/dei/handover-guide.pdf", description: "How to update the form, who owns each part of the system, and how to extend it. 5 pages, PDF." },
+                { name: "Final report", href: "/samples/dei/final-report.pdf", length: "14 pages", description: "What the office needed, what we built, and what we recommend next, with our sketches, flowchart, and dashboards." },
+                { name: "Handover guide", href: "/samples/dei/handover-guide.pdf", length: "5 pages", description: "How to update the form, who owns each part of the system, and how to extend it." },
                 {
-                    group: "Handed over to the office",
                     name: "Data visualization dashboards",
+                    length: "3 dashboards",
                     description: "Events and attendance across the college, by department, and by goal. On Tableau Public, with test data.",
                     links: [
                         { label: "Overall", href: "https://public.tableau.com/app/profile/gloria.moon2530/viz/final_dashboard_1_16513499829850/Dashboard1" },
@@ -113,16 +112,19 @@ export const ProjectList: Project[] = [
                         { label: "Goals", href: "https://public.tableau.com/app/profile/gloria.moon2530/viz/final_dashboard_3/Dashboard3" },
                     ],
                 },
-                { group: "Handed over to the office", name: "Research findings", href: "/samples/dei/research-findings.pdf", description: "The four pain points our interviews found, and who’s who in the college’s DEI work, for whoever works with the office next. 3 pages, PDF." },
-                { group: "Handed over to the office", name: "User testing script", href: "/samples/dei/user-testing-script.pdf", description: "A script for testing future changes to the form with the people who fill it in. 1 page, PDF." },
-                { group: "Research, testing, and progress reports", name: "Client context analysis", href: "/samples/dei/client-context-analysis.pdf", description: "Our first look at the office and its work, with five user stories. 5 pages, PDF." },
-                { group: "Research, testing, and progress reports", name: "Revised proposal", href: "/samples/dei/revised-proposal.pdf", description: "The problem we chose to solve, the solution we proposed, and the alternatives we ruled out. 17 pages, PDF." },
-                { group: "Research, testing, and progress reports", name: "Strategic plan lessons", href: "/samples/dei/strategic-plan-lessons.pdf", description: "How the form’s data could support the goals in the college’s DEI strategic plan. 4 pages, PDF." },
-                { group: "Research, testing, and progress reports", name: "Dashboard plan", href: "/samples/dei/dashboard-plan.pdf", description: "The questions each dashboard had to answer. 2 pages, PDF." },
-                { group: "Research, testing, and progress reports", name: "User testing findings", href: "/samples/dei/user-testing-findings.pdf", description: "Two rounds of feedback on the form, and what we changed. 4 pages, PDF." },
-                { group: "Research, testing, and progress reports", name: "MVP presentation", href: "/samples/dei/mvp-presentation.pdf", description: "The first working version, presented to the class. 9 slides, PDF." },
-                { group: "Research, testing, and progress reports", name: "Final presentation", href: "/samples/dei/final-presentation.pdf", description: "The finished system and what it changed for the office. 15 slides, PDF." },
-                { group: "Research, testing, and progress reports", name: "Sprint reports", href: "/samples/dei/sprint-reports.pdf", description: "Nine reports, February to April: what we did, who did it, and what came next. 40 pages, PDF." },
+                { name: "User testing findings", href: "/samples/dei/user-testing-findings.pdf", length: "4 pages", description: "Two rounds of feedback on the form, and what we changed." },
+            ],
+            moreDocuments: [
+                { name: "Executive summary", href: "/samples/dei/executive-summary.pdf", length: "2 pages" },
+                { name: "Research findings", href: "/samples/dei/research-findings.pdf", length: "3 pages" },
+                { name: "User testing script", href: "/samples/dei/user-testing-script.pdf", length: "1 page" },
+                { name: "Client context analysis", href: "/samples/dei/client-context-analysis.pdf", length: "5 pages" },
+                { name: "Revised proposal", href: "/samples/dei/revised-proposal.pdf", length: "17 pages" },
+                { name: "Strategic plan lessons", href: "/samples/dei/strategic-plan-lessons.pdf", length: "4 pages" },
+                { name: "Dashboard plan", href: "/samples/dei/dashboard-plan.pdf", length: "2 pages" },
+                { name: "MVP presentation", href: "/samples/dei/mvp-presentation.pdf", length: "9 slides" },
+                { name: "Final presentation", href: "/samples/dei/final-presentation.pdf", length: "15 slides" },
+                { name: "Sprint reports", href: "/samples/dei/sprint-reports.pdf", length: "40 pages" },
             ],
             outcomes: [
                 "The office still uses the form to collect data on DEI events from across the college.",
@@ -159,7 +161,7 @@ export const ProjectList: Project[] = [
             date: "2026",
             purpose: "Teach a new barista to make a latte, and with it how to use the espresso machine.",
             audience: "New baristas at La Prima’s Gates and Wean cafés on Carnegie Mellon’s campus.",
-            format: "7 pages, PDF",
+            length: "7 pages",
             previews: [{ src: "/samples/previews/barista-training-manual-1.png", page: 1, alt: "Page 1 of the manual" }, { src: "/samples/previews/barista-training-manual-2.png", page: 2, alt: "Page 2 of the manual" }],
             summary: "A seven-page training manual that takes a new barista through one drink, a hot 16 oz double latte, from cup to counter.",
             outcomes: [
@@ -198,7 +200,7 @@ export const ProjectList: Project[] = [
             date: "2026",
             purpose: "Explain what a browser does to load a website, without the jargon that makes most explanations impenetrable.",
             audience: "Curious readers with no technical background who use the internet every day.",
-            format: "7 pages, PDF",
+            length: "7 pages",
             previews: [{ src: "/samples/previews/what-happens-when-you-type-youtube-com-1.png", page: 1, alt: "Page 1 of the explainer" }, { src: "/samples/previews/what-happens-when-you-type-youtube-com-2.png", page: 2, alt: "Page 2 of the explainer" }],
             summary: "A seven-page explainer that walks a beginner through what happens between typing a web address and seeing the page.",
             challenges: [
@@ -232,7 +234,7 @@ export const ProjectList: Project[] = [
             summary: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a whole course to their own device or cloud storage.",
             purpose: "Propose a feature that lets students keep their course content, and write what it takes to launch it: the announcement and the interface text.",
             audience: "University students and alumni who use Canvas.",
-            format: "7 pages, PDF",
+            length: "7 pages",
             previews: [{ src: "/samples/previews/canvas-course-export-1.png", page: 6, alt: "The export course form mockup, with its checkboxes and destination choices" }, { src: "/samples/previews/canvas-course-export-2.png", page: 1, alt: "Page 1 of the project: its title and executive summary" }],
             // Each part opens the PDF at its page
             documents: [
@@ -312,7 +314,7 @@ export const ProjectList: Project[] = [
             date: "2026",
             purpose: "Show beginners that growing gourmet mushrooms at home is cheap and manageable, then walk them through it.",
             audience: "Beginners with no gardening or lab experience who want a cheap, low-effort project at home.",
-            format: "5 pages, PDF",
+            length: "5 pages",
             previews: [{ src: "/samples/previews/growing-oyster-mushrooms-at-home-1.png", page: 1, alt: "Page 1 of the guide" }, { src: "/samples/previews/growing-oyster-mushrooms-at-home-2.png", page: 2, alt: "Page 2 of the guide" }],
             summary: "A five-page how-to guide to growing blue oyster mushrooms at home, from a syringe of spores to the first harvest.",
             challenges: [
@@ -346,7 +348,7 @@ export const ProjectList: Project[] = [
             date: "2026",
             purpose: "Explain *Balatro*’s ante mechanic, so new players plan for the later antes instead of losing to them.",
             audience: "New *Balatro* players still learning how a run works.",
-            format: "3 pages, PDF",
+            length: "3 pages",
             previews: [
                 { src: "/samples/previews/balatro-ante-mechanic-1.png", page: 1, alt: "Page 1 of the guide" },
                 { src: "/samples/previews/balatro-ante-mechanic-2.png", page: 2, alt: "The guide’s table of the score to beat in each blind of each ante" },
@@ -393,9 +395,9 @@ export const ProjectList: Project[] = [
                 "Research project": "In 2021, Carnegie Mellon gave me a Summer Undergraduate Research Fellowship to write short stories that turn computer science concepts into fiction, in the style of Italo Calvino’s *Cosmicomics*. I presented what I found at Meeting of the Minds in 2022.",
             },
             documents: [
-                { group: "Short stories", name: "“Views From East 1st to Marble Hill”", href: "/samples/creative/views-from-east-1st-to-marble-hill.pdf", description: "A day in New York, minute by minute, where the ordinary keeps tipping into the absurd. 6 pages, PDF." },
-                { group: "Short stories", name: "“Shower Thought”", href: "/samples/creative/shower-thought.pdf", description: "A guided meditation that leads from a hot shower to the court of the Border Princes, where every visitor must choose whether to stay. 11 pages, PDF." },
-                { group: "Research project", name: "Research proposal", href: "/samples/creative/surf-research-proposal.pdf", description: "Why there’s so little fiction about computer science, what Calvino’s stories offer, and how I planned to write my own. 4 pages, PDF." },
+                { group: "Short stories", name: "“Views From East 1st to Marble Hill”", href: "/samples/creative/views-from-east-1st-to-marble-hill.pdf", description: "A day in New York, minute by minute, where the ordinary keeps tipping into the absurd. 6 pages." },
+                { group: "Short stories", name: "“Shower Thought”", href: "/samples/creative/shower-thought.pdf", description: "A guided meditation that leads from a hot shower to the court of the Border Princes, where every visitor must choose whether to stay. 11 pages." },
+                { group: "Research project", name: "Research proposal", href: "/samples/creative/surf-research-proposal.pdf", description: "Why there’s so little fiction about computer science, what Calvino’s stories offer, and how I planned to write my own. 4 pages." },
             ],
         },
     },
