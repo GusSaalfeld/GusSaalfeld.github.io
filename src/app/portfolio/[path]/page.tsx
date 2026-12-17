@@ -15,7 +15,7 @@ import type { Project, ProjectPage as ProjectPageData } from "@/app/types";
 // work share the layout; a writing sample adds its purpose and audience. The writing itself comes
 // before anything said about it: previews of its first pages, and the whole piece to download.
 // Previous and Next, small at the top for skimmers and titled at the end for readers who finish,
-// step through every project page in Selected work's order, wrapping round at either end
+// step through every project page in Selected works' order, wrapping round at either end
 
 const WITH_PAGES = VisibleProjects.filter((project) => project.page);
 
@@ -204,7 +204,7 @@ export default async function ProjectPage({ params }: Props) {
                           style={{ objectPosition: "50% 28%" }}
                         />
                       </div>
-                      <figcaption className="mt-2 text-sm leading-[1.45] text-quiet-muted text-pretty">{page.teamPhoto.caption}</figcaption>
+                      <figcaption className="mt-2 text-center text-sm leading-[1.45] text-quiet-muted text-balance">{page.teamPhoto.caption}</figcaption>
                     </figure>
                   )}
                 </dd>

@@ -17,7 +17,8 @@ export const ProjectList: Project[] = [
         ready: true,
         title: "Is Anthropic communicating its research clearly?",
         hoverDescription: "A recommendation report that uses key feature analysis to show how Anthropic’s research articles make science plain and accessible.",
-        thumbnail: "/samples/anthropic-research/chart-thumb.png", // the study’s chart: its title, set larger so it reads at thumbnail size, over the top of the plot (scripts/chart-thumb.py)
+        thumbnail: "/samples/anthropic-research/plot-thumb.png", // the lower right of the study’s chart (scripts/split-thumbs.py)
+        thumbnailTopic: "/samples/topics/anthropic-logo.png", // Anthropic’s logo mark, pale on near-black, from Simple Icons (CC0; Anthropic’s trademark)
         genre: "Recommendation report",
         // DRAFT: from the report itself. Check each line. The study's code and data are public on GitHub
         page: {
@@ -65,7 +66,8 @@ export const ProjectList: Project[] = [
         ready: true,
         title: "Designing a feedback system for Dietrich College’s DEI office",
         hoverDescription: "A form and Tableau dashboards for Dietrich College’s DEI office, built with two teammates through stakeholder interviews and user testing, and still in use today.",
-        thumbnail: "/samples/dei/previews/thumb.png", // the top of the overview dashboard
+        thumbnail: "/samples/dei/previews/dashboard-thumb.png", // the Events per Goal chart from the overview dashboard (scripts/split-thumbs.py)
+        thumbnailTopic: "/samples/dei/previews/team-thumb.jpg", // the team photo, framed to keep all four faces above the cut (scripts/split-thumbs.py)
         genre: "UX research and writing",
         // DRAFT: from the team's final report and handover. Check each line, especially what's said to be
         // mine. Documents are in public/samples/dei/, with participants' names and staff emails redacted
@@ -149,7 +151,7 @@ export const ProjectList: Project[] = [
         title: "Barista training manual",
         hoverDescription: "A training manual my café uses to train new baristas.",
         thumbnail: "/samples/previews/barista-training-manual-thumb.png", // the top of its first page
-        thumbnailTopic: "/samples/topics/latte-art.jpg", // placeholder: “Latte art 3” by Kim Sanso, CC0, Wikimedia Commons
+        thumbnailTopic: "/samples/topics/espresso-machine.jpg", // a barista at a La Marzocco machine, a stock photo whose license allows this use (confirmed by Augustus, 2026-12-17)
         genre: "Training documentation",
         // DRAFT: from the manual itself. Check each line, and replace the placeholder picture
         page: {
@@ -221,7 +223,8 @@ export const ProjectList: Project[] = [
         ready: true,
         title: "Adding a new course export feature to Canvas",
         hoverDescription: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a course to their own device.",
-        thumbnail: "/samples/previews/canvas-course-export-thumb.png", // the export form mockup
+        thumbnail: "/samples/previews/canvas-export-form-thumb.png", // the export form mockup (scripts/split-thumbs.py)
+        thumbnailTopic: "/samples/topics/canvas-logo.png", // the symbol from Canvas’s logo, in white on its red, from Wikimedia Commons (public domain; Instructure’s trademark)
         genre: "UX writing",
         page: {
             kind: "writing",
