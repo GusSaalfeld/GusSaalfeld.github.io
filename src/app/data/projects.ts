@@ -75,7 +75,7 @@ export const ProjectList: Project[] = [
             summary: "For my capstone project, I helped the Dietrich DEI office improve how it gathered feedback on volunteer-led events. My team designed a form, spreadsheet, and Tableau dashboards to collect, store, and graph data on DEI events across Dietrich College.",
             audience: "The associate dean for DEI, and the department volunteers who run DEI events and report on them.",
             builtWith: "Google Forms, Google Sheets, Tableau",
-            role: "Documentation manager. I wrote many of our reports and the handover documentation, and helped design the form and revise it after each round of user testing. I also co-wrote the testing script, co-led the user testing sessions, and put the form on the office’s website.",
+            role: "Documentation manager. I wrote many of our reports and the handover documentation, and helped design the form and revise it after user testing. I also co-wrote the testing script, co-led the user testing sessions, and put the form on the office’s website.",
             team: "Gloria, project manager, and Neha, client relationship manager. Together they also built the Tableau dashboards.",
             teamPhoto: {
                 src: "/samples/dei/team.jpg",
