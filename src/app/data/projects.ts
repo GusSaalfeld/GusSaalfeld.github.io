@@ -26,7 +26,7 @@ export const ProjectList: Project[] = [
             kind: "writing",
             date: "2026",
             purpose: "Find out what makes the writing in Anthropic’s research articles clear and information-rich, then recommend that Anthropic’s research teams turn the six themes identified into a style guide.",
-            audience: "Anthropic’s research teams, and the writers and editors who work with them.",
+            audience: "Anthropic’s research teams, particularly the writers and editors.",
             pages: 25,
             // The study's first chart, from its GitHub repo (analysis/1-core/figures/fig1_chapter_features.png)
             figure: {
