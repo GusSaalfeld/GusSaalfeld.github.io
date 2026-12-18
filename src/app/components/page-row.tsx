@@ -48,9 +48,20 @@ export default function PageRow({ href, count }: PageRowProps) {
     const observer = new ResizeObserver(update);
     observer.observe(row);
     row.addEventListener("scroll", update, { passive: true });
+    // A sideways swipe past either end of the row stops there. Unstopped, Chrome and Edge on a laptop
+    // touchpad take it as Back or Forward and the reader leaves the page; overscroll-behavior alone
+    // didn't stop that on Windows. Only a swipe that's mostly sideways, and only at the end it heads for
+    const stopAtEnds = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const atLeft = row.scrollLeft < 2;
+      const atRight = row.scrollLeft + row.clientWidth > row.scrollWidth - 2;
+      if ((e.deltaX < 0 && atLeft) || (e.deltaX > 0 && atRight)) e.preventDefault();
+    };
+    row.addEventListener("wheel", stopAtEnds, { passive: false });
     return () => {
       observer.disconnect();
       row.removeEventListener("scroll", update);
+      row.removeEventListener("wheel", stopAtEnds);
     };
   }, []);
 
@@ -84,7 +95,7 @@ export default function PageRow({ href, count }: PageRowProps) {
       <ul
         ref={rowRef}
         aria-label="Pages"
-        className="relative flex snap-x snap-proximity gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative flex snap-x snap-proximity gap-6 overflow-x-auto overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
           <li key={n} className="w-[85%] shrink-0 snap-start sm:w-[22.5rem]">
