@@ -16,7 +16,7 @@ export const ProjectList: Project[] = [
         path: "anthropic-research-writing",
         ready: true,
         title: "What makes Anthropic’s research articles clear and information-rich?",
-        hoverDescription: "A recommendation report that uses key feature analysis to find out what makes Anthropic’s research articles clear and information-rich.",
+        hoverDescription: "A recommendation report for Anthropic’s research writers and editors, built on key feature analysis.",
         thumbnail: "/samples/anthropic-research/plot-thumb.png", // the lower right of the study’s chart (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/topics/anthropic-wordmark.png", // Anthropic’s wordmark, pale on near-black, from Wikipedia (public domain; Anthropic’s trademark)
         category: "Research",
@@ -188,7 +188,7 @@ export const ProjectList: Project[] = [
         path: "scientific-explainer",
         ready: true,
         title: "What happens when you type youtube.com into the web browser?",
-        hoverDescription: "A beginner’s guide to what goes on behind the scenes whenever you look up a website in your web browser.",
+        hoverDescription: "A guide that walks beginners through what happens between typing a web address and seeing the page.",
         thumbnail: "/samples/previews/what-happens-when-you-type-youtube-com-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/network-switch.jpg", // placeholder: “EthernetSwitch”, CC0, Wikimedia Commons
         category: "Article",
