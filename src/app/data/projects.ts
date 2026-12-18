@@ -272,7 +272,7 @@ export const ProjectList: Project[] = [
         page: {
             kind: "other",
             date: "2025–present",
-            summary: "A home server on one small PC that runs its own router and firewall, network storage, and the open-source apps I use every day.",
+            summary: "A home server on one small computer that runs its own router and firewall, network storage, and the open-source apps I use every day.",
             builtWith: "Proxmox, OpenWrt, OpenMediaVault, Docker, Tailscale",
             diagrams: "home-server",
             outcomes: [

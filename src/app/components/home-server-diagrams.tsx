@@ -158,7 +158,7 @@ export default function HomeServerDiagrams() {
       <figure>
         <figcaption className="mb-6">
           <h2 className={TITLE}>What runs where</h2>
-          <p className={`mt-2 max-w-[60ch] ${DETAIL}`}>One small PC runs Proxmox, which splits it into three virtual machines, each with one job.</p>
+          <p className={`mt-2 max-w-[60ch] ${DETAIL}`}>One small computer runs Proxmox, which splits it into three virtual machines, each with one job.</p>
         </figcaption>
         <SystemDiagram />
         <p className={KEY}>Thick lines: hardware. Thin lines: software running on it.</p>
