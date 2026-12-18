@@ -98,7 +98,7 @@ export const EducationList: Role[] = [
     {
         title: "AI and Ethics (course)",
         organization: "London School of Economics",
-        dates: "2024",
+        dates: "2025",
     },
     {
         title: "B.S., double major in Information Systems and Creative Writing",
