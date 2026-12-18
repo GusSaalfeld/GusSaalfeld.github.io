@@ -7,7 +7,7 @@ and `python scripts/render-previews.py` (the Selected works thumbnails).
 ## What makes Anthropic’s research articles clear and information-rich?
 public/samples/anthropic-research-articles-key-feature-analysis.pdf
 
-- [ ] p.1: the title is still "Is Anthropic Communicating Its Research Clearly?". Change it to match the site: "What Makes Anthropic’s Research Articles Clear and Information-Rich?" (keep the subtitle, Key Feature Analysis...).
+- [ ] p.1: the title is still "Is Anthropic Communicating Its Research Clearly?". Change it to match the site: "What Makes Anthropic’s Research Articles Clear and Information-Rich?" Change the subtitle to match the site too: "Key Feature Analysis Comparing Anthropic’s Research Articles with Scientific Press Releases and Student Academic Writing".
 - [ ] p.1: "7 different teams", but only 5 are listed.
 - [ ] p.7: "EurekaArticles" (twice) should be EurekAlert!.
 - [ ] p.8, student academic writing section: opens "We collected a corpus of scientific press releases" (should be student academic writing).

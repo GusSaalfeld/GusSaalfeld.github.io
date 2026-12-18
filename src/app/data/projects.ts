@@ -25,7 +25,7 @@ export const ProjectList: Project[] = [
         page: {
             kind: "writing",
             date: "2026",
-            purpose: "Find what makes Anthropic’s research articles clear and information-rich, and recommend how its research teams can use that.",
+            purpose: "Find out what makes the writing in Anthropic’s research articles clear and information-rich, then recommend that Anthropic’s research teams turn the six themes identified into a style guide.",
             audience: "Anthropic’s research teams, and the writers and editors who work with them.",
             pages: 25,
             // The study's first chart, from its GitHub repo (analysis/1-core/figures/fig1_chapter_features.png)
@@ -38,14 +38,14 @@ export const ProjectList: Project[] = [
                 href: "/samples/anthropic-research-articles-key-feature-analysis.pdf#page=13",
                 group: "The six themes",
             },
-            subtitle: "Key feature analysis of Anthropic’s research articles vs. scientific press releases and student academic writing",
-            summaryLink: { text: "View the full study here", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis" },
-            summary: "A 25-page report that compares 110 of Anthropic’s research articles with science press releases and student papers, and finds six themes that keep its science writing plain. It replicates Batchelor and Smith’s (2026) key feature analysis of science writing, then extends it to Anthropic’s articles.",
+            subtitle: "Key feature analysis comparing Anthropic’s research articles with scientific press releases and student academic writing",
+            summaryLink: { text: "See the study’s code and data on GitHub", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis" },
+            summary: "This 25-page study compares 110 of Anthropic’s research articles with science press releases and student papers. I found six themes that make Anthropic’s science writing clear while keeping it information-rich. The study replicates Batchelor and Smith’s (2026) key feature analysis of science writing and extends it to Anthropic’s articles.",
             // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
             groupIntros: {
-                "The six themes": "Six themes set Anthropic’s research articles apart from science press releases and student academic writing. Each theme is a group of language features that work together to communicate something.",
-                "Reproduce the study": "Click here to access the full study: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). The GitHub page summarizes the study. The study’s scripts and results are public. A file is included on how to download and run the study for yourself.\n\nYou can also run the study in Docker, using the [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile) it includes.",
+                "The six themes": "In key feature analysis, a theme is a group of language features that work together toward one effect, such as sounding conversational. Six themes set Anthropic’s research articles apart from science press releases and student academic writing. These themes describe what makes the articles clear and information-rich.",
+                "Reproduce the study": "The study’s code, data tables, and results are public on GitHub: [anthropic-key-feature-analysis](https://github.com/GusSaalfeld/anthropic-key-feature-analysis). Its README summarizes the study.\n\nTo reproduce the study for yourself, follow [REPRODUCING.md](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/REPRODUCING.md). It takes about 30 minutes with R, or with Docker using the included [Dockerfile](https://github.com/GusSaalfeld/anthropic-key-feature-analysis/blob/main/Dockerfile). GitHub also reruns the whole analysis every time the code changes.",
             },
             documents: [
                 { group: "The six themes", name: "First-hand reporting", description: "The articles report their own research in their own voice: far more first person than press releases, and few quotations (2.6% of words, against 22%)." },
