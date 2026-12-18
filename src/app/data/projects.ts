@@ -149,7 +149,7 @@ export const ProjectList: Project[] = [
         path: "barista-training",
         ready: true,
         title: "Training new baristas to make a latte",
-        hoverDescription: "A training manual my café uses to train new baristas.",
+        hoverDescription: "A training manual our café uses to train new baristas.",
         thumbnail: "/samples/previews/barista-training-manual-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/espresso-machine.jpg", // a barista at a La Marzocco machine, a stock photo whose license allows this use (confirmed by Augustus, 2026-12-17)
         category: "Documentation",
@@ -159,9 +159,9 @@ export const ProjectList: Project[] = [
             kind: "writing",
             date: "2026",
             purpose: "Teach a new barista to make a latte using an espresso machine.",
-            audience: "New baristas at a café.",
+            audience: "New baristas at our café.",
             pages: 7,
-            summary: "A training manual that takes a new barista through making a hot 16 oz double latte from cup to counter.",
+            summary: "A training manual that takes a new barista through making a hot 16 oz double latte, from cup to counter.",
             outcomes: [
                 "The café uses the manual to train new baristas.",
                 "New baristas can follow one drink from cup code to counter in four steps, without a supervisor beside them.",
