@@ -71,18 +71,19 @@ export const WorkList: Role[] = [
         organization: "Carnegie Mellon University",
         dates: "2021",
         points: [
-            "Addressed the lack of computer science fiction by writing a short story that dramatizes the computer science concept of abstraction, showing readers how it shapes our world.",
+            "Addressed the lack of computer science fiction by writing a short story that dramatizes the computer science concept of abstraction, showing readers how it quietly shapes our world.",
         ],
-        link: { label: "Watch a summary of my research", href: "https://www.youtube.com/watch?v=hb2u9kJPV4E" },
+        link: { label: "See the research project", href: "/portfolio/creative-writing#research-project" },
     },
     {
         title: "Video game software engineer",
         organization: "Ichigoichie Games",
         dates: "2020",
+        location: "Stockholm, Sweden",
         points: [
-            "Researched what Xbox and Steam each require of a game, summarized it in the team wiki, and presented it to the team.",
+            "Researched how to launch a game on Xbox and Steam, summarized it in the team wiki, and presented it to the team.",
             "Led the project to pass QA certification for the Xbox, Steam, and Nintendo stores: wrote a QA checklist, logged bugs as GitHub issues for the team, and set up an automated test server with Jenkins. We passed every certification on the first try, ahead of schedule.",
-            "Ported the Nintendo game Hexagroove to Xbox and Steam, refactoring its single-platform C# systems so they work on every platform, with the studio in Stockholm.",
+            "Ported the game Hexagroove from the Nintendo Switch to Xbox and Steam, rewriting its single-platform C# systems to work on each platform.",
         ],
     },
 ];

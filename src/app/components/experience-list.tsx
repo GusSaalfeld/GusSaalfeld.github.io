@@ -29,6 +29,8 @@ export default function ExperienceList({ title, roles, ruled }: ExperienceListPr
                   lined up with the first line of the role beside them */}
               <span className="pt-1 font-sans text-base font-normal leading-[1.3] text-quiet-ink">
                 {role.dates}
+                {/* Where, when it's not Pittsburgh: under the years, muted, like the resume's location tag */}
+                {role.location && <span className="block text-quiet-muted">{role.location}</span>}
               </span>
               <div>
                 {/* The role, then where: the role bold in ink, where regular and muted, so the titles are

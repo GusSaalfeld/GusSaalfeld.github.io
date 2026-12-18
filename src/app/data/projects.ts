@@ -16,7 +16,7 @@ export const ProjectList: Project[] = [
         path: "anthropic-research-writing",
         ready: true,
         title: "What makes Anthropic’s research articles clear and information-rich?",
-        hoverDescription: "A recommendation report that uses key feature analysis to show what makes Anthropic’s research articles clear and information-rich.",
+        hoverDescription: "A recommendation report that uses key feature analysis to find out what makes Anthropic’s research articles clear and information-rich.",
         thumbnail: "/samples/anthropic-research/plot-thumb.png", // the lower right of the study’s chart (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/topics/anthropic-wordmark.png", // Anthropic’s wordmark, pale on near-black, from Wikipedia (public domain; Anthropic’s trademark)
         category: "Research",
@@ -40,7 +40,7 @@ export const ProjectList: Project[] = [
             },
             subtitle: "Key feature analysis comparing Anthropic’s research articles with scientific press releases and student academic writing",
             summaryLink: { text: "See the study’s code and data on GitHub", href: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis" },
-            summary: "This 25-page study compares 110 of Anthropic’s research articles with science press releases and student papers. I found six themes that make Anthropic’s science writing clear while keeping it information-rich. The study replicates Batchelor and Smith’s (2026) key feature analysis of science writing and extends it to Anthropic’s articles.",
+            summary: "This study compares 110 of Anthropic’s research articles with science press releases and student papers. I found six themes that make Anthropic’s science writing clear while keeping it information-rich. The study replicates Batchelor and Smith’s (2026) key feature analysis of science writing and extends it to Anthropic’s articles.",
             // What the study found, then how to check it, each its own section. No challenges: the themes say it
             documentsHeading: "",
             groupIntros: {
@@ -76,7 +76,7 @@ export const ProjectList: Project[] = [
             audience: "The associate dean for DEI, and the department volunteers who run DEI events and report on them.",
             builtWith: "Google Forms, Google Sheets, Tableau",
             role: "Documentation manager. I wrote many of our reports and the handover documentation, and helped design the form and revise it after each round of user testing. I also co-wrote the testing script, co-led the user testing sessions, and put the form on the office’s website.",
-            team: "Gloria Moon, project manager, and Neha Choudhari, client relationship manager. Together they also built the Tableau dashboards.",
+            team: "Gloria, project manager, and Neha, client relationship manager. Together they also built the Tableau dashboards.",
             teamPhoto: {
                 src: "/samples/dei/team.jpg",
                 alt: "Augustus, Neha, Ayana, and Gloria standing together in a doorway, smiling",
@@ -158,10 +158,10 @@ export const ProjectList: Project[] = [
         page: {
             kind: "writing",
             date: "2026",
-            purpose: "Teach a new barista to make a latte, and with it how to use the espresso machine.",
-            audience: "New baristas at La Prima’s Gates and Wean cafés on Carnegie Mellon’s campus.",
+            purpose: "Teach a new barista to make a latte using an espresso machine.",
+            audience: "New baristas at a café.",
             pages: 7,
-            summary: "A seven-page training manual that takes a new barista through one drink, a hot 16 oz double latte, from cup to counter.",
+            summary: "A training manual that takes a new barista through making a hot 16 oz double latte from cup to counter.",
             outcomes: [
                 "The café uses the manual to train new baristas.",
                 "New baristas can follow one drink from cup code to counter in four steps, without a supervisor beside them.",
@@ -197,10 +197,10 @@ export const ProjectList: Project[] = [
         page: {
             kind: "writing",
             date: "2026",
-            purpose: "Explain what a browser does to load a website, without the jargon that makes most explanations impenetrable.",
-            audience: "Curious readers with no technical background who use the internet every day.",
+            purpose: "Explain to a general audience how a browser requests and loads a website.",
+            audience: "Curious readers with no technical background.",
             pages: 7,
-            summary: "A seven-page explainer that walks a beginner through what happens between typing a web address and seeing the page.",
+            summary: "This article walks beginners through what happens between typing a web address and seeing the page.",
             challenges: [
                 {
                     problem: "Most readers stop at the first unfamiliar term.",
@@ -231,7 +231,7 @@ export const ProjectList: Project[] = [
             kind: "writing",
             date: "2026",
             summary: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a whole course to their own device or cloud storage.",
-            purpose: "Propose a feature that lets students keep their course content, and write what it takes to launch it: the announcement and the interface text.",
+            purpose: "Propose a Canvas feature that lets students export their courses to use offline, then write the announcement and interface text that launch it.",
             audience: "University students and alumni who use Canvas.",
             pages: 7,
             // Each part opens the PDF at its page
@@ -262,7 +262,7 @@ export const ProjectList: Project[] = [
         path: "home-server",
         ready: true,
         title: "Building a home server and self-hosting services",
-        hoverDescription: "A home server on Proxmox that runs its own router, network storage, and the open-source apps used every day, in place of commercial services.",
+        hoverDescription: "A home server on Proxmox that runs its own router, network storage, and the open-source apps I use every day.",
         thumbnail: "/samples/home-server/thumb.png", // the top-left of the system diagram
         thumbnailTopic: "/samples/topics/dell-optiplex.jpg", // placeholder: “Dell Optiplex Tower” (an OptiPlex Micro), CC0, Wikimedia Commons
         category: "Documentation",
@@ -272,7 +272,7 @@ export const ProjectList: Project[] = [
         page: {
             kind: "other",
             date: "2025–present",
-            summary: "A home server on one small PC that runs its own router and firewall, network storage, and the open-source apps used every day, in place of commercial services.",
+            summary: "A home server on one small PC that runs its own router and firewall, network storage, and the open-source apps I use every day.",
             builtWith: "Proxmox, OpenWrt, OpenMediaVault, Docker, Tailscale",
             diagrams: "home-server",
             outcomes: [
@@ -315,7 +315,7 @@ export const ProjectList: Project[] = [
             purpose: "Show beginners that growing gourmet mushrooms at home is cheap and manageable, then walk them through it.",
             audience: "Beginners with no gardening or lab experience who want a cheap, low-effort project at home.",
             pages: 5,
-            summary: "A five-page how-to guide to growing blue oyster mushrooms at home, from a syringe of spores to the first harvest.",
+            summary: "A how-to guide to growing blue oyster mushrooms at home, from a syringe of spores to the first harvest.",
             challenges: [
                 {
                     problem: "Growers’ guides assume you know terms like spawn, substrate, and pins.",
@@ -349,7 +349,7 @@ export const ProjectList: Project[] = [
             purpose: "Explain *Balatro*’s ante mechanic, so new players plan for the later antes instead of losing to them.",
             audience: "New *Balatro* players still learning how a run works.",
             pages: 3,
-            summary: "A three-page explainer of how *Balatro*’s antes work, how fast their scores climb, and what that means for how to play.",
+            summary: "A guide that teaches new *Balatro* players what antes are and how to keep up with them.",
             decisions: [
                 "Define terms early: ante, blind, and stake.",
                 "Point readers to related topics using hyperlinks to other articles, tightening the focus of the article.",
@@ -363,7 +363,7 @@ export const ProjectList: Project[] = [
         path: "creative-writing",
         ready: true,
         title: "Short stories and a research project on computer science fiction",
-        hoverDescription: "Two short stories, and a research project on writing fiction that turns computer science concepts into stories.",
+        hoverDescription: "Two short stories and a research project on turning computer science concepts into fiction.",
         thumbnail: "/samples/previews/short-stories-thumb.png", // the top of the first story
         thumbnailTopic: "/samples/topics/amazing-stories-1926.jpg", // placeholder: Amazing Stories, April 1926, cover by Frank R. Paul, public domain
         category: "Creative writing",
@@ -373,7 +373,7 @@ export const ProjectList: Project[] = [
         page: {
             kind: "writing",
             date: "2021–2022",
-            summary: "Two of my short stories, and a research project on writing fiction that turns computer science concepts into stories.",
+            summary: "Two short stories and a research project on turning computer science concepts into fiction.",
             sample: { label: "Download the stories (PDF)", href: "/samples/short-stories.pdf" },
             youtube: {
                 id: "hb2u9kJPV4E",
@@ -388,9 +388,9 @@ export const ProjectList: Project[] = [
                 "Research project": "In 2021, Carnegie Mellon gave me a Summer Undergraduate Research Fellowship to write short stories that turn computer science concepts into fiction, in the style of Italo Calvino’s *Cosmicomics*. I presented what I found at Meeting of the Minds in 2022.",
             },
             documents: [
-                { group: "Short stories", name: "“Views From East 1st to Marble Hill”", href: "/samples/creative/views-from-east-1st-to-marble-hill.pdf", description: "A day in New York, minute by minute, where the ordinary keeps tipping into the absurd. 6 pages." },
-                { group: "Short stories", name: "“Shower Thought”", href: "/samples/creative/shower-thought.pdf", description: "A guided meditation that leads from a hot shower to the court of the Border Princes, where every visitor must choose whether to stay. 11 pages." },
-                { group: "Research project", name: "Research proposal", href: "/samples/creative/surf-research-proposal.pdf", description: "Why there’s so little fiction about computer science, what Calvino’s stories offer, and how I planned to write my own. 4 pages." },
+                { group: "Short stories", name: "“Views From East 1st to Marble Hill”", href: "/samples/creative/views-from-east-1st-to-marble-hill.pdf", description: "A day in New York, minute by minute, where the ordinary keeps tipping into the absurd." },
+                { group: "Short stories", name: "“Shower Thought”", href: "/samples/creative/shower-thought.pdf", description: "A guided meditation that leads from a hot shower to the court of the Border Princes, where every visitor must choose whether to stay." },
+                { group: "Research project", name: "Research proposal", href: "/samples/creative/surf-research-proposal.pdf", description: "Why there’s so little fiction about computer science, what Calvino’s stories offer, and how I planned to write my own." },
             ],
         },
     },
@@ -409,6 +409,6 @@ export function hasLivePage(project: Project): boolean {
 // Whether a link goes somewhere: any link outside the project pages does; a project page only once
 // it can be linked to
 export function isLive(href: string): boolean {
-    const path = href.match(/^\/portfolio\/(.+)$/)?.[1];
+    const path = href.match(/^\/portfolio\/([^#?]+)/)?.[1]; // the page, without a #place on it
     return !path || VisibleProjects.some((project) => project.path === path && hasLivePage(project));
 }

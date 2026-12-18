@@ -331,8 +331,12 @@ export default async function ProjectPage({ params }: Props) {
                     ))}
                   </div>
                 );
+                // A named group can be linked to on its own, by its name in lower case with hyphens:
+                // the Experience page and the resume send SURF readers to #research-project, past the stories.
+                // The margin keeps its heading clear of the sticky navbar
+                const anchor = group.name?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
                 return (
-                  <div key={group.name ?? ""}>
+                  <div key={group.name ?? ""} id={anchor || undefined} className={anchor ? "scroll-mt-32" : undefined}>
                     {group.name && (page.documentsHeading === "" ? (
                       <h2 className={`mb-4 ${HEADING}`}>{group.name}</h2>
                     ) : (
