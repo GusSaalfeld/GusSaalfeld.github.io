@@ -42,7 +42,7 @@ export const WorkList: Role[] = [
         dates: "2024",
     },
     {
-        title: "Voter registration",
+        title: "Voter registration canvasser",
         organization: "", // left out on purpose: the organization can read as partisan
         dates: "2024",
     },
@@ -96,7 +96,7 @@ export const EducationList: Role[] = [
         dates: "2026",
     },
     {
-        title: "AI and Ethics",
+        title: "AI and Ethics (course)",
         organization: "London School of Economics",
         dates: "2024",
     },
