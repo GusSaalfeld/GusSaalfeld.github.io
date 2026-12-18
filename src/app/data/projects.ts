@@ -303,7 +303,7 @@ export const ProjectList: Project[] = [
         path: "growing-mushrooms",
         ready: true,
         title: "How to grow oyster mushrooms at home",
-        hoverDescription: "A how-to guide that walks beginners through growing oyster mushrooms at home.",
+        hoverDescription: "A guide for beginners, from a syringe of spores to the first harvest.",
         thumbnail: "/samples/previews/growing-oyster-mushrooms-at-home-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/oyster-mushrooms.jpg", // placeholder: “Pleurotus ostreatus” by Bernard Spragg, public domain, Wikimedia Commons
         category: "Article",
