@@ -9,6 +9,7 @@ import ResultsAndChallenges from "@/app/components/results-and-challenges";
 import YouTubeVideo from "@/app/components/youtube-video";
 import HomeServerDiagrams from "@/app/components/home-server-diagrams";
 import { VisibleProjects } from "@/app/data/projects";
+import { keepHyphens } from "@/app/lib/hyphens";
 import { plain, withItalics } from "@/app/lib/italics";
 import type { Project, ProjectPage as ProjectPageData } from "@/app/types";
 
@@ -127,7 +128,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {/* A step smaller on the narrowest phones, where a long word such as "communicating" ran off the side */}
         <h1 className="mt-6 max-w-[30ch] font-sans text-[2.625rem] max-[350px]:text-4xl font-bold leading-[1.15] tracking-[-0.02em] text-quiet-ink text-balance">
-          {project.title}
+          {keepHyphens(project.title)}
           {/* A long title's second part, on its own line, smaller and muted, so the title still reads first */}
           {page.subtitle && (
             <span className="mt-2 block text-xl font-semibold leading-[1.3] tracking-normal text-quiet-muted">{page.subtitle}</span>
@@ -388,7 +389,7 @@ function Neighbour({ project, label, alignEnd }: { project: Project, label: stri
     <Link href={`/portfolio/${project.path}`} className={`group flex flex-col gap-1 ${alignEnd ? "md:items-end md:text-right" : ""}`}>
       <span className="font-sans text-base leading-[1.3] text-quiet-muted">{label}</span>
       <span className="max-w-[28ch] font-sans text-xl font-semibold leading-[1.3] text-quiet-ink text-balance group-hover:text-quiet-link group-hover:underline underline-offset-4">
-        {project.title}
+        {keepHyphens(project.title)}
       </span>
     </Link>
   );

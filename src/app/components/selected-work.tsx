@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hasLivePage } from "@/app/data/projects";
+import { keepHyphens } from "@/app/lib/hyphens";
 import { withItalics } from "@/app/lib/italics";
 import type { Project } from "@/app/types";
 
@@ -49,16 +50,16 @@ export default function SelectedWork({ title, projects, byDetail }: SelectedWork
                 </span>
               )}
               <span className="flex flex-col gap-1">
-                <h3 className="font-sans text-xl font-semibold leading-[1.3] text-quiet-ink">
+                <h3 className="font-sans text-xl font-semibold leading-[1.3] text-quiet-ink text-balance">
                   {live ? (
                     <Link
                       href={`/portfolio/${project.path}`}
                       className="stretched-link after:absolute after:inset-0 after:z-10 group-hover:text-quiet-link group-hover:underline underline-offset-4"
                     >
-                      {project.title}
+                      {keepHyphens(project.title)}
                     </Link>
                   ) : (
-                    project.title
+                    keepHyphens(project.title)
                   )}
                 </h3>
                 {project.hoverDescription && (
