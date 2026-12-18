@@ -148,7 +148,7 @@ export const ProjectList: Project[] = [
     {
         path: "barista-training",
         ready: true,
-        title: "Barista training manual",
+        title: "Training new baristas to make a latte",
         hoverDescription: "A training manual my café uses to train new baristas.",
         thumbnail: "/samples/previews/barista-training-manual-thumb.png", // the top of its first page
         thumbnailTopic: "/samples/topics/espresso-machine.jpg", // a barista at a La Marzocco machine, a stock photo whose license allows this use (confirmed by Augustus, 2026-12-17)
