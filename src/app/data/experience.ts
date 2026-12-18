@@ -62,7 +62,7 @@ export const WorkList: Role[] = [
         dates: "2022",
         points: [
             "Interviewed 30+ stakeholders, co-led user testing, and wrote the handover documentation and product ownership manual.",
-            "With two teammates, built a form and Tableau dashboards for collecting and graphing feedback on DEI events, still in use today.",
+            "With two teammates, built the form and Tableau dashboards the office still uses to collect and graph feedback on DEI events.",
         ],
         link: { label: "See the project", href: "/portfolio/capstone-project" },
     },
