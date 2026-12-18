@@ -97,8 +97,9 @@ export const EducationList: Role[] = [
         organization: "Carnegie Mellon University",
         dates: "2026",
         points: [
-            "Ran a key feature analysis of 110 Anthropic research articles against press releases and student papers, and turned the six themes it found into recommendations.",
-            "Also wrote a beginner’s guide to *Balatro*’s ante mechanic and UX writing for a proposed Canvas feature.",
+            "Used key feature analysis to compare 110 of Anthropic’s research articles with science press releases and student papers, and found six themes that make them clear and information-rich.",
+            "Published the study’s code and data on GitHub, where the full analysis reruns automatically with every change.",
+            "Wrote a beginner’s guide to *Balatro*’s ante mechanic and the UX copy for a proposed Canvas feature.",
         ],
     },
     {
