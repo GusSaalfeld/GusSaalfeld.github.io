@@ -1,7 +1,9 @@
 # Renders every page of a writing sample for the row of pages on its project page
 # (public/samples/pages/<sample>/<n>.webp). Run it after adding or replacing a sample, naming it:
 #   python scripts/render-pages.py what-happens-when-you-type-youtube-com
-# Each page is whole, but with some of its blank margin trimmed, so the writing shows larger. The trim is
+# Each page is whole, margins and all, exactly as it looks in the PDF: a trimmed margin made the pages
+# look cramped, as if the document were badly laid out (Augustus, 2026-12-18). TRIM can still take
+# some blank margin off if that's ever wanted; when it does, the trim is
 # the same for a sample's every page and keeps the paper's proportions, so the pages match in the row.
 # Then set `pages` in src/app/data/projects.ts to how many it says
 import io
@@ -12,7 +14,7 @@ from PIL import Image
 
 SAMPLES = pathlib.Path(__file__).resolve().parent.parent / "public" / "samples"
 WIDTH = 800  # pixels: over twice the size they're shown, for sharp screens
-TRIM = 34    # points off each side, at most (72 to an inch)
+TRIM = 0     # points off each side, at most (72 to an inch); 0 keeps the page exactly as printed
 KEEP = 14    # points of margin always left beside the widest text, table or picture
 
 

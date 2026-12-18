@@ -9,6 +9,7 @@ public/samples/anthropic-research-articles-key-feature-analysis.pdf
 
 - [ ] p.1: the title is still "Is Anthropic Communicating Its Research Clearly?". Change it to match the site: "What Makes Anthropic’s Research Articles Clear and Information-Rich?" Change the subtitle to match the site too: "Key Feature Analysis Comparing Anthropic’s Research Articles with Scientific Press Releases and Student Academic Writing".
 - [ ] p.1: "7 different teams", but only 5 are listed.
+- [ ] p.2: the page is two-thirds empty: its text stops after the results summary and the table of contents starts a new page. Remove that page break or move the table of contents up, as pages 1 and 2 are the first two shown in the site's row of pages on a laptop.
 - [ ] p.7: "EurekaArticles" (twice) should be EurekAlert!.
 - [ ] p.8, student academic writing section: opens "We collected a corpus of scientific press releases" (should be student academic writing).
 - [ ] p.8: leftover "MICUSP's website EurekaArticles blocks automated access".
