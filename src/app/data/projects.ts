@@ -222,7 +222,7 @@ export const ProjectList: Project[] = [
         path: "ux-writing",
         ready: true,
         title: "Adding a new course export feature to Canvas",
-        hoverDescription: "Research, a feature announcement, and microcopy for a proposed Canvas feature that lets students export a course to their own device.",
+        hoverDescription: "A UX project for university students: research, a launch announcement, and microcopy.",
         thumbnail: "/samples/previews/canvas-export-form-thumb.png", // the export form mockup (scripts/split-thumbs.py)
         thumbnailTopic: "/samples/topics/canvas-wordmark.png", // the word from Canvas’s logo, in white on its red, from Wikimedia Commons (public domain; Instructure’s trademark)
         category: "UX writing",
