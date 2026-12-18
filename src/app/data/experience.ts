@@ -88,19 +88,15 @@ export const WorkList: Role[] = [
     },
 ];
 
-// Newest first, on the same timeline as the work. An entry with points is set like a job: the degree,
-// and the graduate course, whose point is the class work it produced (the Anthropic study, the
-// Balatro guide, the Canvas UX writing), as it isn’t independent work. The other course is a compact line
+// Newest first, on the same timeline as the work. The degree is a full entry, set like a job. The
+// graduate course links to the Anthropic study it produced, as the barista job links to its manual:
+// the work is on its project page, so the resume keeps the bullets and this page just points there
 export const EducationList: Role[] = [
     {
         title: "Professional and Technical Writing (graduate course)",
         organization: "Carnegie Mellon University",
         dates: "2026",
-        points: [
-            "Used key feature analysis to compare 110 of Anthropic’s research articles with science press releases and student papers, and found six themes that make them clear and information-rich.",
-            "Published the study’s code and data on GitHub, where the full analysis reruns automatically with every change.",
-            "Wrote a beginner’s guide to *Balatro*’s ante mechanic and the UX copy for a proposed Canvas feature.",
-        ],
+        link: { label: "See the Anthropic study", href: "/portfolio/anthropic-research-writing" },
     },
     {
         title: "AI and Ethics (course)",
