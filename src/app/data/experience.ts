@@ -26,7 +26,7 @@ export const WorkList: Role[] = [
         organization: "",
         dates: "2026",
         points: [
-            "Wrote a beginner’s explainer on what happens when you load a website, a how-to guide to growing oyster mushrooms at home, and UX writing for a course export feature in Canvas.",
+            "Wrote guides explaining what happens when a website loads and how to grow oyster mushrooms at home.",
         ],
         link: { label: "See the portfolio", href: "/portfolio" },
     },
@@ -51,9 +51,9 @@ export const WorkList: Role[] = [
         organization: "Software Engineering Institute",
         dates: "2023–2024",
         points: [
-            "Rewrote the team’s Confluence wiki, including its onboarding process for new members, which the team still uses today, and gave writing support to team members.",
+            "Rewrote the team’s Confluence wiki, including the onboarding process new members still use, and gave the team writing support.",
             "Turned each goal I was given, such as migrating a server, into a timeline of Jira tickets with step-by-step instructions and a definition of done.",
-            "Upgraded a cybersecurity reporting application for a federal government client, then deployed it and coordinated the cut-over with the client.",
+            "Upgraded the software a federal government client used to monitor its cybersecurity, then deployed the new version and coordinated the switch-over with the client’s team.",
         ],
     },
     {
@@ -61,8 +61,8 @@ export const WorkList: Role[] = [
         organization: "CMU Dietrich Office of Diversity, Equity, and Inclusion",
         dates: "2022",
         points: [
-            "Conducted 30+ stakeholder interviews and user tests, and wrote handover documentation and a product ownership manual.",
-            "With two teammates, built a feedback system for DEI events that streamlines data collection, standardizes data, and uses graphs to inform decision-making. The department still uses it today.",
+            "Interviewed 30+ stakeholders, co-led user testing, and wrote the handover documentation and product ownership manual.",
+            "With two teammates, built a form and Tableau dashboards for collecting and graphing feedback on DEI events, still in use today.",
         ],
         link: { label: "See the project", href: "/portfolio/capstone-project" },
     },
@@ -83,18 +83,23 @@ export const WorkList: Role[] = [
         points: [
             "Researched how to launch a game on Xbox and Steam, summarized it in the team wiki, and presented it to the team.",
             "Led the project to pass QA certification for the Xbox, Steam, and Nintendo stores: wrote a QA checklist, logged bugs as GitHub issues for the team, and set up an automated test server with Jenkins. We passed every certification on the first try, ahead of schedule.",
-            "Ported the game Hexagroove from the Nintendo Switch to Xbox and Steam, rewriting its single-platform C# systems to work on each platform.",
+            "Ported the game Hexagroove from the Nintendo Switch to Xbox and Steam, rewriting its single-platform C# systems to work on all three.",
         ],
     },
 ];
 
-// Newest first, on the same timeline as the work. The degree is a full entry, so it's set like a job
-// and outranks the courses, which are compact lines
+// Newest first, on the same timeline as the work. An entry with points is set like a job: the degree,
+// and the graduate course, whose point is the class work it produced (the Anthropic study, the
+// Balatro guide, the Canvas UX writing), as it isn’t independent work. The other course is a compact line
 export const EducationList: Role[] = [
     {
         title: "Professional and Technical Writing (graduate course)",
         organization: "Carnegie Mellon University",
         dates: "2026",
+        points: [
+            "Ran a key feature analysis of 110 Anthropic research articles against press releases and student papers, and turned the six themes it found into recommendations.",
+            "Also wrote a beginner’s guide to *Balatro*’s ante mechanic and UX writing for a proposed Canvas feature.",
+        ],
     },
     {
         title: "AI and Ethics (course)",

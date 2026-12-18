@@ -1,5 +1,6 @@
 import { isLive } from "@/app/data/projects";
 import type { Role } from "@/app/types";
+import { withItalics } from "@/app/lib/italics";
 
 type ExperienceListProps = {
   title: string,
@@ -47,12 +48,12 @@ export default function ExperienceList({ title, roles, ruled }: ExperienceListPr
                 </h3>
                 {/* One point reads as a sentence; more than one, as a list */}
                 {points.length === 1 && (
-                  <p className="mt-2 max-w-[62ch] text-lg leading-[1.55] text-quiet-ink text-pretty">{points[0]}</p>
+                  <p className="mt-2 max-w-[62ch] text-lg leading-[1.55] text-quiet-ink text-pretty">{withItalics(points[0])}</p>
                 )}
                 {points.length > 1 && (
                   <ul className="mt-2 flex max-w-[62ch] list-disc flex-col gap-2 pl-5 text-lg leading-[1.55] text-quiet-ink marker:text-quiet-muted">
                     {points.map((point) => (
-                      <li key={point} className="text-pretty">{point}</li>
+                      <li key={point} className="text-pretty">{withItalics(point)}</li>
                     ))}
                   </ul>
                 )}
