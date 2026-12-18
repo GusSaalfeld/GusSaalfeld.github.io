@@ -83,7 +83,7 @@ export const WorkList: Role[] = [
         points: [
             "Researched how to launch a game on Xbox and Steam, summarized it in the team wiki, and presented it to the team.",
             "Led the project to pass QA certification for the Xbox, Steam, and Nintendo stores: wrote a QA checklist, logged bugs as GitHub issues for the team, and set up an automated test server with Jenkins. We passed every certification on the first try, ahead of schedule.",
-            "Ported the game Hexagroove from the Nintendo Switch to Xbox and Steam, rewriting its C# systems so they run on all three.",
+            "Ported the game Hexagroove from the Nintendo Switch to Xbox and Steam, rewriting its C# systems so they run on all three platforms.",
         ],
     },
 ];
