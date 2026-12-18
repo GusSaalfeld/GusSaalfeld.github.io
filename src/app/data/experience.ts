@@ -53,7 +53,7 @@ export const WorkList: Role[] = [
         points: [
             "Rewrote the team’s Confluence wiki, including its onboarding process for new members, which the team still uses today, and gave writing support to team members.",
             "Turned each goal I was given, such as migrating a server, into a timeline of Jira tickets with step-by-step instructions and a definition of done.",
-            "Upgraded a Python application the US government uses to report cyberattacks: added new features, tested its security, deployed it, then coordinated the cut-over with our government client.",
+            "Upgraded a cybersecurity reporting application for a federal government client, then deployed it and coordinated the cut-over with the client.",
         ],
     },
     {
